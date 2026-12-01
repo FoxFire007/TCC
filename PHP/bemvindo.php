@@ -43,62 +43,51 @@ $nome = $aluno['nome'];
             <a href="../index.html">Início</a>
             <a href="../SobreNos.html">Sobre Nós</a>
             <a href="../FaleConosco.html">Fale Conosco</a>
-            <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo claro</button>
+            <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo Claro</button>
         </div>
     </nav>
 
-    <br>
-    <section>
-    <h2> Área de aprendizagem</h2>
-</section>
-    <br>
+    <main>
+        <section>
+            <h2>Área de aprendizagem</h2>
 
-    <div class="divisao">
-        <p><strong>04</strong> - Todos os conteúdos de aprendizagem são organizados em grupos.</p>
-    </div>
+            <div class="divisao">
+                <p><strong>04</strong> - Todos os conteúdos de aprendizagem são organizados em grupos.</p>
+            </div>
 
-    <div class="caixa">
-   <!--Esse comando põe em lista-->
-   <!--Uso de style none para tirar marcadores da lista-->
+            <div class="caixa">
+                <div class="grupos">
+                    <a class="card" href="../opcaoUm.html">
+                        <img src="img_php/robo.png" alt="Ilustração de robô">
+                        <h3>O que é IA?</h3>
+                        <p>Fundamentos e responsabilidade</p>
+                    </a>
 
-        <br><br><br>
-        <div class="grupos">
-            <a class="card" href="../opcaoUm.html">
-                <img src="img_php/robo.png" alt="">
-                <h3>O que é IA?</h3>
-                <p>Fundamentos e responsabilidade</p>
-            </a>
+                    <a class="card" href="../opcaoDois.html">
+                        <img src="img_php/garra.png" alt="Ilustração de garra mecânica">
+                        <h3>Comunicação e Criação</h3>
+                        <p>Edição de imagens e mídias</p>
+                    </a>
 
-            <a class="card" href="../opcaoDois.html">
-                <img src="img_php/garra.png" alt="">
-                <h3>Comunicação e Criação</h3>
-                <p>Edição de imagens e mídias</p>
-            </a>
+                    <a class="card" href="../opcaoTres.html">
+                        <img src="img_php/computador.png" alt="Ilustração de computador">
+                        <h3>Produtividade e Ferramentas</h3>
+                        <p>Análise e automação de tarefas</p>
+                    </a>
 
-            <a class="card" href="../opcaoTres.html">
-                <img src="img_php/computador.png" alt="">
-                <h3>Produtividade e Ferramentas</h3>
-                <p>Análise e automação de tarefas</p>
-            </a>
+                    <a class="card" href="../opcaoQuatro.html">
+                        <img src="img_php/brain-circuit.png" alt="Ilustração de circuito neural">
+                        <h3>Futuro Profissional</h3>
+                        <p>Assistentes e agentes virtuais</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-            <a class="card" href="../opcaoQuatro.html">
-                <img src="img_php/brain-circuit.png" alt="">
-                <h3>Futuro Profissional</h3>
-                <p>Assistentes e agentes virtuais</p>
-            </a>
-        </div>
-    </div>
-
-    <br><br>
     <footer>
-<div class="chao">
-        <center>
-            <br><br><br><br>
-            <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
-            <h3 class="direitos">Todos os direitos reservados.</h3>
-            <br><br><br><br>
-        </center>
-</div>
-     </footer>
+        <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
+        <h3 class="direitos">Todos os direitos reservados.</h3>
+    </footer>
 </body>
 </html>
