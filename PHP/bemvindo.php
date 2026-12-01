@@ -32,21 +32,22 @@ $nome = $aluno['nome'];
 
 <body>
 
-    <div class="inicio">
-    
-    <div class="cor">
-    <h1>Bem-vindo, <?php echo htmlspecialchars($nome, ENT_QUOTES, "UTF-8"); ?>!</h1>
-    <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo claro</button>
-    </div>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/arceusBranco.png" alt="Educ.IA - página inicial">
+            </a>
+        </div>
 
-    <div class="navegação">
-    <a class="home-button" href="../index.html">Início</a>
-    <a href="../SobreNos.html">Sobre Nós</a>
-    <a id="botao" href="../FaleConosco.html">Fale Conosco</a>
-    </div>
-    </div>
+        <div class="menu">
+            <a href="../index.html">Início</a>
+            <a href="../SobreNos.html">Sobre Nós</a>
+            <a href="../FaleConosco.html">Fale Conosco</a>
+            <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo claro</button>
+        </div>
+    </nav>
 
-    <br> 
+    <br>
     <section>
     <h2> Área de aprendizagem</h2>
 </section>

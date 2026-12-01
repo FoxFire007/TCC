@@ -68,6 +68,7 @@ if ($stmt->num_rows > 0) {
         'nome' => $nome,
         'rm' => $rmEncontrado,
     ];
+    $_SESSION['boas_vindas'] = true;
 
     header("Location: ../index.html", true, 303);
     exit;

@@ -396,6 +396,15 @@ footer {
     font-size: 1rem;
 }
 
+.welcome-banner {
+    padding: 1rem 5%;
+    background: linear-gradient(90deg, var(--header-start), var(--header-end));
+    color: white;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    text-align: center;
+}
+
 @media (max-width: 640px) {
     .navbar {
         flex-direction: column;

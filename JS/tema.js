@@ -41,14 +41,30 @@ if (accountHost) {
     accountHost.append(accountMenu);
 }
 
-fetch(phpUrl("sessao.php"), { credentials: "same-origin", cache: "no-store" })
+const ehPaginaInicial = window.location.pathname.endsWith("/index.html") || window.location.pathname.endsWith("/");
+const sessaoUrl = phpUrl("sessao.php");
+if (ehPaginaInicial) {
+    sessaoUrl.searchParams.set("consumir", "1");
+}
+
+fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
     .then((response) => {
         if (!response.ok) {
             throw new Error(`Falha ao verificar a sessão (${response.status}).`);
         }
         return response.json();
     })
-    .then(({ authenticated }) => {
+    .then(({ authenticated, welcomeName }) => {
+        if (ehPaginaInicial && authenticated && welcomeName) {
+            const mensagem = document.createElement("div");
+            mensagem.className = "welcome-banner";
+            mensagem.setAttribute("role", "status");
+            mensagem.textContent = `Bem-vindo, ${welcomeName}!`;
+
+            const navbar = document.querySelector(".navbar");
+            navbar?.insertAdjacentElement("afterend", mensagem);
+        }
+
         if (!authenticated) {
             return;
         }

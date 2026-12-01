@@ -74,6 +74,7 @@ if ($insercao->execute()) {
         'nome' => $nome,
         'rm' => $rm,
     ];
+    $_SESSION['boas_vindas'] = true;
 
     header("Location: ../index.html", true, 303);
     exit;
