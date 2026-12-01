@@ -44,7 +44,9 @@
             <h2>Registre um Usuário</h2>
             <br>
             
-          <form action="PHP/cadastrar_aluno.php" method="POST">
+          <form id="cadastro" action="PHP/cadastrar_aluno.php" method="POST">
+
+    <div id="mensagem-cadastro" class="form-message" tabindex="-1" hidden></div>
 
     <div style="margin-bottom: 15px;">
         <label for="nome" style="display: block; margin: 5px 0; font-weight: bold;">Nome:</label>
@@ -95,5 +97,29 @@
             <h3 class="direitos">Todos os direitos reservados.</h3>
         </center>
      </footer>
-    
+
+    <script>
+        const mensagensCadastro = new Map([
+            ["campos_obrigatorios", ["Preencha o nome e o RM.", "error"]],
+            ["rm_invalido", ["O RM deve conter exatamente cinco números.", "error"]],
+            ["nome_invalido", ["O nome deve ter no máximo 100 caracteres.", "error"]],
+            ["rm_cadastrado", ["Este RM já está cadastrado.", "error"]],
+            ["requisicao_invalida", ["Acesse esta página pelo formulário de cadastro.", "error"]],
+            ["sessao_falhou", ["Cadastro concluído, mas não foi possível iniciar sua sessão. Entre com seu RM.", "error"]],
+            ["erro", ["Não foi possível realizar o cadastro. Tente novamente mais tarde.", "error"]]
+        ]);
+        const statusCadastro = new URLSearchParams(window.location.search).get("status");
+        const mensagemCadastro = document.getElementById("mensagem-cadastro");
+        const mensagem = mensagensCadastro.get(statusCadastro);
+
+        if (mensagem) {
+            const [texto, tipo] = mensagem;
+            mensagemCadastro.textContent = texto;
+            mensagemCadastro.classList.add(tipo);
+            mensagemCadastro.setAttribute("role", tipo === "error" ? "alert" : "status");
+            mensagemCadastro.hidden = false;
+            mensagemCadastro.focus();
+        }
+    </script>
+
     </body>

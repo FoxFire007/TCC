@@ -5,19 +5,29 @@
 :root{
     color-scheme: dark;
     --page-bg: #0f172a;
-    --text-color: #e5e7eb;
-    --surface-bg: #1e293b;
+    --text-color: #f3f4f6;
+    --surface-bg: #1f2937;
     --heading-color: #c4b5fd;
     --link-color: #c7d2fe;
+    --border-color: #6b7280;
+    --button-bg: #4f46e5;
+    --button-hover: #4338ca;
+    --header-start: #0060ff;
+    --header-end: #600080;
 }
 
 :root[data-theme="light"]{
     color-scheme: light;
-    --page-bg: #f1eeff;
-    --text-color: #202033;
-    --surface-bg: #e4e0e0;
-    --heading-color: purple;
-    --link-color: darkblue;
+    --page-bg: #ffffff;
+    --text-color: #1f2937;
+    --surface-bg: #f3f4f6;
+    --heading-color: #581c87;
+    --link-color: #3730a3;
+    --border-color: #d1d5db;
+    --button-bg: #4f46e5;
+    --button-hover: #4338ca;
+    --header-start: #0060ff;
+    --header-end: #600080;
 }
 
 body {
@@ -34,7 +44,7 @@ body {
 .cor h1 {
     margin: 0;
     padding: 4rem 1rem 1.5rem;
-    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background: linear-gradient(180deg, var(--header-start), var(--header-end));
     color: white;
     font-size: clamp(1.75rem, 5vw, 3rem);
     text-align: center;
@@ -77,8 +87,15 @@ body {
 
 .navegação .home-button {
     border-radius: 12px;
-    background: darkblue;
+    background: var(--button-bg);
     color: white;
+}
+
+.navegação .home-button:hover,
+.navegação .home-button:focus-visible,
+#botao:hover,
+#botao:focus-visible {
+    background: var(--button-hover);
 }
 
 .account-menu {
@@ -125,7 +142,7 @@ body {
 
 #botao {
     border-radius: 12px;
-    background: darkblue;
+    background: var(--button-bg);
     color: white;
 }
 
@@ -172,10 +189,21 @@ section h2 {
     margin: 0;
     padding: 1.5rem;
     border-radius: 12px;
-    background: #145b65;
+    background: var(--surface-bg);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    color: white;
+    color: var(--text-color);
     text-align: center;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    border: 1px solid var(--border-color, #6b7280);
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--heading-color);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    outline: none;
 }
 
 .card img {
@@ -188,30 +216,10 @@ section h2 {
     line-height: 1.5;
 }
 
-.cubo {
-    display: inline-block;
-    margin-top: auto;
-    padding: 0.8rem 1rem;
-    border-radius: 12px;
-    background: #20a99b;
-    color: white;
-    text-transform: uppercase;
-}
-
-.cubo a {
-    color: white;
-    text-decoration: none;
-}
-
-.cubo:hover,
-.cubo:focus-within {
-    background: #263b78;
-}
-
 footer {
     min-height: 120px;
     padding: 1.5rem 1rem;
-    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background: linear-gradient(180deg, var(--header-start), var(--header-end));
     color: white;
     text-align: center;
 }

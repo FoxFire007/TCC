@@ -5,17 +5,25 @@
 :root {
     color-scheme: dark;
     --page-bg: #0f172a;
-    --text-color: #e5e7eb;
-    --content-bg: #1e293b;
+    --text-color: #f3f4f6;
+    --content-bg: #1f2937;
     --heading-color: #c4b5fd;
+    --button-bg: #4f46e5;
+    --button-hover: #4338ca;
+    --header-start: #0060ff;
+    --header-end: #600080;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
-    --page-bg: white;
-    --text-color: #202033;
-    --content-bg: #f1eeff;
-    --heading-color: darkblue;
+    --page-bg: #ffffff;
+    --text-color: #1f2937;
+    --content-bg: #f3f4f6;
+    --heading-color: #581c87;
+    --button-bg: #4f46e5;
+    --button-hover: #4338ca;
+    --header-start: #0060ff;
+    --header-end: #600080;
 }
 
 html {
@@ -37,7 +45,7 @@ body > br,
 .topo {
     position: relative;
     padding: 4rem 5% 2rem;
-    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background: linear-gradient(180deg, var(--header-start), var(--header-end));
     text-align: center;
 }
 
@@ -88,14 +96,14 @@ body > br,
     display: inline-block;
     padding: 0.7rem 1rem;
     border-radius: 8px;
-    background: blue;
+    background: var(--button-bg);
     color: white;
     text-decoration: none;
 }
 
 .sumario a:hover,
 .sumario a:focus-visible {
-    background: darkblue;
+    background: var(--button-hover);
 }
 
 .principal {

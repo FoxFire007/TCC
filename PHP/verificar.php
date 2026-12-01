@@ -61,7 +61,7 @@ if ($stmt->num_rows > 0) {
         'rm' => $rmEncontrado,
     ];
 
-    header("Location: bemvindo.php");
+    header("Location: ../index.html");
     exit;
 
 } else {

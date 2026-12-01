@@ -61,55 +61,31 @@ $nome = $aluno['nome'];
    <!--Uso de style none para tirar marcadores da lista-->
 
         <br><br><br>
-        <center>
         <div class="grupos">
-        <div class="card">
-        <img src="img_php/robo.png">
-        <br><br>
-        <h3 > O que é IA? </h3>
-        <p> Fundamentos e responsabilidade </p>
-        <br><br><br><br><br>
-        <div class="cubo">
-       <a href="../opcaoUm.html">OPCAO 1</a>
-       </div>
-        </div>
+            <a class="card" href="../opcaoUm.html">
+                <img src="img_php/robo.png" alt="">
+                <h3>O que é IA?</h3>
+                <p>Fundamentos e responsabilidade</p>
+            </a>
 
-        <div class="card">
-        <img src="img_php/garra.png">
-        <br><br>
-        <h3> Comunicação e Criação </h3>
-        <p> Edição de Imgens e mídias </p>
-        <br><br><br><br><br>
+            <a class="card" href="../opcaoDois.html">
+                <img src="img_php/garra.png" alt="">
+                <h3>Comunicação e Criação</h3>
+                <p>Edição de imagens e mídias</p>
+            </a>
 
-        <div class="cubo">
-        <a href="../opcaoDois.html">OPCAO 2</a>
-        </div>
+            <a class="card" href="../opcaoTres.html">
+                <img src="img_php/computador.png" alt="">
+                <h3>Produtividade e Ferramentas</h3>
+                <p>Análise e automação de tarefas</p>
+            </a>
 
+            <a class="card" href="../opcaoQuatro.html">
+                <img src="img_php/brain-circuit.png" alt="">
+                <h3>Futuro Profissional</h3>
+                <p>Assistentes e agentes virtuais</p>
+            </a>
         </div>
-        <div class="card">
-        <img src="img_php/computador.png">
-        <br><br>
-        <h3> Produtividade e Ferramentas </h3>
-        <p>Análise e automação de tarefas</p>
-        <br><br><br><br>
-        <div class="cubo">
-       <a href="../opcaoTres.html">OPCAO 3</a>
-        </div>
-        </div>
-
-        <div class="card">
-        <img src="img_php/brain-circuit.png">
-        <br><br>
-        <h3> Futuro Profissional </h3>
-        <p> Assistentes e agentes virtuais </p>
-        <br><br><br><br><br>
-        <div class="cubo">
-       <a href="../opcaoQuatro.html">OPCAO 4</a>
-        </div>
-        </div>
-
-       
-       </center>
     </div>
 
     <br><br>

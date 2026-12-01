@@ -2,7 +2,7 @@
     display: flex;
     flex-wrap: wrap;
     min-height: 320px;
-    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background: linear-gradient(180deg, var(--header-start), var(--header-end));
 }
 
 .fundo .texto,
