@@ -6,7 +6,7 @@ if (savedTheme === "light") {
 }
 
 function updateThemeButton(theme) {
-    const nextTheme = theme === "dark" ? "claro" : "escuro";
+    const nextTheme = theme === "dark" ? "Claro" : "Escuro";
     themeButton.textContent = `Modo ${nextTheme}`;
     themeButton.setAttribute("aria-label", `Ativar modo ${nextTheme}`);
 }
