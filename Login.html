@@ -23,14 +23,14 @@
             <!--Lembrete: lembrar de roubar o projeto-->
             <!--Imagem do Pokemon-->
             <a href="index.html">
-            <img style="max-width: 25%; margin-left: -900px;" src="img/arceusBranco.png">
+            <img src="img/arceusBranco.png" alt="Edu.IA - página inicial">
         </a>
         </div>
 
         <div class="menu">
             <a href="index.html">Voltar</a>
             <a href="SobreNos.html">Sobre Nós</a>
-            <a href="#">Serviços</a> <!--Botao Login-->
+            <a href="cadastro.html">Cadastre-se</a>
             <a id="botao" href="FaleConosco.html">Fale Conosco</a>
         </div>        
     </nav>
@@ -45,27 +45,16 @@
             <form action="PHP/verificar.php" method="POST">
 
                 <div style="margin-bottom: 15px;">
-                    <p style="margin: 5px 0; font-weight: bold;">Nome:</p>
-                    <input type="text" id="nome" name="nome" placeholder="Digite sua senha" maxlength="80" required style="width: 350px; padding: 15px; border-radius: 16px; border: none;">
+                    <label for="RM" style="display: block; margin: 5px 0; font-weight: bold;">RM:</label>
+                    <input type="text" id="RM" name="rm" placeholder="Digite seu RM" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" autocomplete="username" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
                 </div>
                 
-
-                <div style="margin-bottom: 15px;">
-                  <p style="margin: 5px 0; font-weight: bold;">RM:</p>
-    
-              <input type="password" id="RM" name="rm" placeholder="Digite seu RM" maxlength="5" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required style="width: 350px; padding: 15px; border-radius: 16px; border: none;">
-                </div>
-
-                <br>
-                
-                <!-- Aplicando sua classe .Login já existente no botão -->
-                <button type="submit" class="Login" style="border: none; border-radius: 16px; cursor: pointer; width: 350px;">Entrar</button>
+                <button type="submit" class="Login">Entrar</button>
             </form>
 
         </div>
     </header>
 
-    <br><br><br><br><br><br><br><br>
     <footer>
         <center>
             <h2 class="direitos">Copyright © 2026 Edu.IA.</h2>

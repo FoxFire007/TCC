@@ -1,217 +1,282 @@
-/*fonte da letra do título*/
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-/* Isso é padrão pra colocar no CSS */
-*{
+* {
     box-sizing: border-box;
 }
-body{
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     margin: 0;
+    font-family: Arial, sans-serif;
+}
 
- }
-
- /*barra de navegação e logo*/
- .navbar{
+.navbar {
     display: flex;
-    flex-flow:row wrap;
-    height: 100px;
-    background: white;
-    justify-content: center;
     align-items: center;
- }
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 88px;
+    padding: 0.75rem 5%;
+    background: white;
+}
 
- .logo{
-    flex: 20%;
-    /*border: 1px solid red;*/
-    text-align: center;
-    font-family: "Lobster", sans-serif;
-    margin-left: 20%;
- }
-  .menu{
-    flex: 60%;
-    /*border: 1px solid green;*/
-    text-align: right;
-    padding: 20px;
- }
+.logo {
+    flex: 0 0 auto;
+}
 
+.logo img {
+    display: block;
+    width: 76px;
+    height: auto;
+}
 
- /*Editando os links*/
- .menu a {
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.menu a {
+    padding: 0.65rem 0.75rem;
     color: darkblue;
+    font-size: 1.1rem;
     text-decoration: none;
-    font-size: 30px;
-    padding: 20px 16px;
- }
+}
 
- /*Quando o mouse estiver em cima*/
- .menu a:hover{
-    color:black;
-    border-top: 4px solid darkblue;
- }
+.menu a:hover,
+.menu a:focus-visible {
+    color: black;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
 
- /* Design do botao fale conosco*/
- #botao{
+#botao {
+    margin-left: 0.5rem;
+    border-radius: 12px;
     background: darkblue;
-    padding: 10px 20px;
     color: white;
-    border-radius: 16px;
-    margin-right: 10%;
-    margin-left: 5%;
 }
 
-#botao:hover{
-    border: none;
+#botao:hover,
+#botao:focus-visible {
     background: orange;
+    color: white;
 }
 
-.header{
-    height: 600px;
-    background: purple;
+.header {
     display: flex;
     flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+    padding: 3rem 5%;
     background-image: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
 }
 
-
-.headline{
-   flex: 40%;
-   margin-left: 10%;
-   /*border: 1px solid black;*/
-   justify-content: center;
-   align-content: center;
-   /*background: red;*/
+.headline {
+    flex: 1 1 320px;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    align-content: center;
 }
 
-.headline h2{
-   font-weight: 900;
-   font-size: 28px;
-   color: #180f4a;
-   padding: 0;
-   margin: 0;
-     
+.headline h2 {
+    margin: 0;
+    color: #180f4a;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
 }
 
-.img-headline{
-   margin-right: 10%;
-   flex: 40%;
-   /*border: 1px solid red;*/
-   text-align: center;
-   align-content: center;
-   border-radius: 16px;
-   /*background: blue;*/
+.headline .hero-title {
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    overflow-wrap: anywhere;
 }
 
-.headline p{
-   color: white;
-   text-align: center;
-   font-size: 15px;
+.headline p {
+    color: white;
+    text-align: center;
+    font-size: 1rem;
 }
 
-/*Personalizando o botao "Contrate Agora*/
-.botao-contrate{
-   display: inline-block;
-   background: orange;
-   padding: 20px;
-   color: white;
-   text-transform: uppercase;
-   border-radius: 16px;
-   text-decoration: none;
-   
+.img-headline {
+    flex: 1 1 320px;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
 }
 
-.Login{
-   display: inline-block;
-   background: green;
-   padding: 20px;
-   color: white;
-   border-radius: 16px;
-   text-decoration: none;
-   padding-right: 50px;
-   padding-left: 50px;
-   text-transform: uppercase;
-   text-align: center;
+.img-headline img {
+    width: min(100%, 500px);
+    height: auto;
+    border-radius: 16px;
 }
 
-.Login:hover{
-   filter: brightness(0.85);
-   background: green;
-   
+.botao-contrate,
+.Login {
+    display: inline-block;
+    padding: 0.9rem 1.25rem;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
 }
 
-.botao-contrate:hover{
-   filter: brightness(0.85);
+.botao-contrate {
+    background: orange;
 }
 
-section{
-   display: inline-block;
-   margin-top: 80p;
-   /*border: 1px solid black;*/
-   margin-left: 5%;
-   margin-right: 5%;
-   padding: 5%;
-   width: 90%;
+.Login {
+    background: green;
 }
 
-section h2{
-   width: 100%;
-   font-size: 50px;
-   margin: 0;
-    font-family: "Lobster", sans-serif;
-   color: purple;
-   text-align: center;
-
+.botao-contrate:hover,
+.Login:hover {
+    filter: brightness(0.85);
 }
 
-.serviços{
-   display: inline-block;
-   margin-top: 5%;
-   text-align: center;
+.headline form {
+    width: min(100%, 400px);
+    margin: 0 auto;
+}
+
+.headline form input,
+.headline form button {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.8rem;
+    border-radius: 12px;
+    font: inherit;
+}
+
+.headline form label {
+    display: block;
+    margin: 0.3rem 0;
+    font-weight: 700;
+}
+
+.headline form input {
+    border: 1px solid #777;
+}
+
+.headline form button {
+    font-weight: 700;
+}
+
+section {
+    width: min(90%, 1100px);
+    margin: 4rem auto;
+    padding: 1rem;
+}
+
+section h2 {
+    margin: 0 0 1.5rem;
+    color: purple;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    text-align: center;
+}
+
+section p {
+    line-height: 1.7;
+}
+
+.serviços {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    text-align: center;
 }
 
 .card-text {
-    box-sizing: border-box;
     display: flex;
+    flex: 1 1 260px;
     flex-direction: column;
     align-items: center;
-    width: 30%;
-    max-height: 450px; /* Limita a altura do card. Altere se necessário */
-    overflow: auto; /* Adiciona barra de rolagem se o texto passar do limite */
-    margin: 1%;
-    padding: 20px;
+    max-width: 360px;
+    margin: 0;
+    padding: 1.25rem;
     border: 1px solid black;
     border-radius: 16px;
-    cursor: pointer;
-}
-.texto-oculto{
-   display: none;
 }
 
-.card-text:hover{
-   background: black;
-   color: white;
-   padding: 40px;
+.card-text img {
+    max-width: min(100%, 140px);
+    height: auto;
 }
 
-.card-text:hover img{
-   display: none;
-
+.card-text p {
+    line-height: 1.6;
 }
 
-.card:hover .card-text{
-   display: none;
-}
-/*Rodapé*/
-footer{
-   height: 80px;
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+.texto-oculto {
+    display: none;
 }
 
-
-.direitos{
-   /*text-transform: uppercase;*/
-   color: white;
+footer {
+    min-height: 80px;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    text-align: center;
 }
-/*55 minutos*/
+
+.direitos {
+    margin: 0.25rem;
+    color: white;
+    font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .logo img {
+        width: 64px;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    .menu a {
+        padding: 0.6rem 0.5rem;
+        font-size: 1rem;
+    }
+
+    #botao {
+        margin: 0;
+    }
+
+    .header {
+        min-height: 0;
+        padding: 1.5rem 1rem;
+    }
+
+    .headline {
+        flex-basis: 100%;
+        padding: 1rem 0;
+    }
+
+    .img-headline {
+        flex-basis: 100%;
+    }
+
+    .card-text {
+        flex-basis: 100%;
+        max-width: none;
+    }
+}

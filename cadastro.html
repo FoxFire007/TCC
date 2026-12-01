@@ -23,14 +23,14 @@
             <!--Lembrete: lembrar de roubar o projeto-->
             <!--Imagem do Pokemon-->
             <a href="index.html">
-            <img style="max-width: 25%; margin-left: -900px;" src="img/arceusBranco.png">
+            <img src="img/arceusBranco.png" alt="Edu.IA - página inicial">
         </a>
         </div>
 
         <div class="menu">
             <a href="index.html">Voltar</a>
             <a href="SobreNos.html">Sobre Nós</a>
-            <a href="#">Serviços</a> <!--Botao Login-->
+            <a href="Login.html">Conteúdos</a>
             <a id="botao" href="FaleConosco.html">Fale Conosco</a>
         </div>        
     </nav>
@@ -45,7 +45,7 @@
           <form action="PHP/cadastrar_aluno.php" method="POST">
 
     <div style="margin-bottom: 15px;">
-        <p style="margin: 5px 0; font-weight: bold;">Nome:</p>
+        <label for="nome" style="display: block; margin: 5px 0; font-weight: bold;">Nome:</label>
 
         <input
             type="text"
@@ -54,16 +54,15 @@
             placeholder="Digite seu nome completo"
             maxlength="100"
             required
-            style="width: 350px; padding: 15px; border-radius: 16px; border: none;"
         >
     </div>
     
     <div style="margin-bottom: 15px;">
-        <p style="margin: 5px 0; font-weight: bold;">RM:</p>
+        <label for="RM" style="display: block; margin: 5px 0; font-weight: bold;">RM:</label>
 
         
         <input
-            type="password"
+            type="text"
             id="RM"
             name="rm"
             placeholder="Digite seu RM"
@@ -72,7 +71,6 @@
             inputmode="numeric"
             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
             required
-            style="width: 350px; padding: 15px; border-radius: 16px; border: none;"
         >
     </div>
 
@@ -81,7 +79,6 @@
     <button
         type="submit"
         class="Login"
-        style="border: none; border-radius: 16px; cursor: pointer; width: 350px;"
     >
         Cadastrar aluno
     </button>

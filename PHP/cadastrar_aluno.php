@@ -1,26 +1,10 @@
 <?php
-$servidor = "localhost";
-$usuario = "root";
-$senha = "";
-$banco = "bd_alunos";
-
-$conexao = new mysqli(
-    $servidor,
-    $usuario,
-    $senha,
-    $banco
-);
-
-if ($conexao->connect_error) {
-    die("Erro ao conectar ao banco de dados.");
-}
-
-$conexao->set_charset("utf8mb4");
-
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
     exit("Acesse esta página pelo formulário de cadastro.");
 }
+
+require_once __DIR__ . '/conexao.php';
 
 $nome = trim($_POST["nome"] ?? "");
 $rm = trim($_POST["rm"] ?? "");

@@ -1,167 +1,144 @@
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-*{
+* {
     box-sizing: border-box;
-}
-body{
-    margin: 0;
-
-}
-
-.cor h1{
-    padding: 25px;
-    background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
-    padding-top: 10px;
-}
-
-.inicio{
-
-    height: 190px;
-    background: white;
-    color: white;
-    font-family: "Lobster", sans-serif;
-
-}
-
-.navegação{
-    flex: 60%;
-    /*border: 1px solid green;*/
-    text-align: right;
-    padding: 20px;
-}
-
-
- /*Editando os links*/
-.navegação a {
-    color:rgb(3, 3, 128);
-    text-decoration: none;
-    font-size: 30px;
-    padding: 20px 16px;
-}
-
-.navegação a:hover{
-    border-bottom: 2px solid blue;
-}
-
- #botao{
-    background: darkblue;
-    padding: 10px 20px;
-    color: white;
-    border-radius: 16px;
-    margin-right: 5%;
-    margin-left: 5%;
-}
-
-#botao:hover{
-    border: none;
-    background: orange;
-}
-
-.divisao{
-    height: 70px;
-    font-size: 24px;
-    background: rgb(201, 193, 193);
-    padding: 5px;
-    padding-bottom: 5px;
-    align-items: center;
-    border: 2px solid black;
-}
-
-.titulo{
-
-    background:linear-gradient(180deg, rgb(4, 2, 122), rgb(102, 0, 128));height: 1000px;
-    color: aqua;
-    border: 1px solid black;
-
-}
-
- .titulo h1{
-    font-size: 80px;
- }
-
- .section h2 {
-   width: 100%;
-   font-size: 50px;
-   margin: 0;
-   font-family: "Lobster",sans-serif;
-   color: purple;
-   text-align: center;
- }
-
- * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background: #F1EEFF;
-    padding: 40px;
+    margin: 0;
+    background: #f1eeff;
+    font-family: Arial, sans-serif;
+}
+
+.cor h1 {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    color: white;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.navegação {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: white;
+}
+
+.navegação a {
+    padding: 0.65rem 0.8rem;
+    color: darkblue;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.navegação a:hover,
+.navegação a:focus-visible {
+    text-decoration: underline;
+}
+
+#botao {
+    border-radius: 12px;
+    background: darkblue;
+    color: white;
+}
+
+section {
+    margin: 2rem 1rem;
+    text-align: center;
+}
+
+section h2 {
+    color: purple;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.divisao {
+    padding: 1rem;
+    background: #e4e0e0;
+    text-align: center;
+}
+
+.divisao p {
+    margin: 0;
 }
 
 .caixa {
-    height: 500px;
-    border: 2px solid black;
-    background: white;
-    border-radius: 0 0 15px 15px;
-
-}
-.grupos a{
-    text-decoration: none;
-    color: white;
-
+    padding: 1.5rem 1rem;
 }
 
-.grupos{
+.grupos {
     display: flex;
-    margin-right: 100px;    
-    margin-left: 240px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    display: flex;
+    flex: 1 1 230px;
+    flex-direction: column;
+    align-items: center;
+    max-width: 280px;
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #145b65;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-align: center;
+}
+
+.card img {
+    width: min(100%, 100px);
+    height: auto;
+}
+
+.card p {
+    margin: 0;
+    line-height: 1.5;
 }
 
 .cubo {
-   display: inline-block;
-   background: #20A99B;
-   padding: 20px;
-   color: white;
-   text-transform: uppercase;
-   border-radius: 16px;
-   text-decoration: none;
-   padding-right: 50px;
-   padding-left: 50px;
-   
-}
-
-.cubo:hover{ 
-    background:#263b78;
-    cursor:pointer;
-}
-
-.card{
-    width: 200px;
-    border: 1px solid black;
-    background: #145B65;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    border-radius: 5px;
-    margin: 10px;
-    box-shadow: 0px 10px 10px rgba(0, 0, 0, 1);
-}
-
-.card h3 {
+    display: inline-block;
+    margin-top: auto;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: #20a99b;
     color: white;
+    text-transform: uppercase;
 }
 
-.card p{
+.cubo a {
     color: white;
+    text-decoration: none;
 }
-footer{
-   color: white; 
- ;ç~4re   height: 200px;
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
-   text-align: center;
-   border-radius: 0 0 10px 10px;
+
+.cubo:hover,
+.cubo:focus-within {
+    background: #263b78;
+}
+
+footer {
+    min-height: 120px;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .card {
+        flex-basis: 100%;
+        max-width: 420px;
+    }
+
+    .caixa {
+        padding: 1rem;
+    }
 }

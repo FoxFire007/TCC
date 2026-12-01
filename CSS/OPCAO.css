@@ -1,114 +1,172 @@
-/*fonte da letra do título*/
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-/* Isso é padrão pra colocar no CSS */
-*{
+* {
     box-sizing: border-box;
 }
-body{
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     margin: 0;
-
- }
-
-.topo p{
- color: darkblue; 
- font-size:20px;  
- margin-left: 0px;
-
+    color: #202033;
+    font-family: Arial, sans-serif;
 }
 
-.top a{
-    display: inline-block;
-    background: blue;
-    color:blue;
-    text-decoration: none;
-    padding-righ: 70px;
-    padding-left: 180px;
-    font-size: 2px;
-    margin-down: 20px;
-}
-
-.topo a{
-    display: inline-block;
-    background: blue;
-    color:blue;
-    text-decoration: none;
-    padding-righ: 70px;
-    padding-left: 140px;
-    border-radius: 10px;
-    font-size: 4px;
-    margin-down: 20px;
+body > br,
+.texto > br {
+    display: none;
 }
 
 .topo {
-    margin-top: 10px;
-    margin-left:220px;
+    padding: 2rem 5%;
+    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    text-align: center;
 }
 
-.principal{
-    display:flex;
-    height: 450px;
-    background: #ecc8d4;
-    margin-top: -4px;
-
+.topo p {
+    margin: 0 0 0.5rem;
+    color: white;
+    font-size: 1.1rem;
 }
 
-.esquerda{
-    display: flex;
-    width: 50%;
-    background: blue;
+.topo h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(2rem, 6vw, 3.5rem);
 }
 
-.direita{
-    display: flex;
-    width:50%;
-    background:red;
+.topo a,
+.top {
+    display: none;
 }
 
-.direita img{
-    width: 100%;
+.sumario {
+    width: min(100% - 2rem, 900px);
+    margin: 2rem auto;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: #f1eeff;
 }
 
-.texto{
-    display:column;
-    height: 450px;
-    background: #ecc8d4;
-    margin-top: -7px;
-}
-
-.texto h2{
-    font-family: "Lobster", sans-serif;
+.sumario h2 {
+    margin: 0 0 1rem;
     color: darkblue;
 }
 
-.texto h2, p{
-    margin-left: 80px;
-    margin-right: 80px;
-
-}
-
-.sumario a{
-    text-decoration: none;
-    border: 1px solid black;
-    margin-left:180px;
-    padding-left: 150px;
-    background: blue;
-    color:white;
-    border-radius: 10px 0px 0px 10px;
-    font-size: 25px;
-
-}
-
-/*Isso tira os marcadores de bolinha da lista*/
-.sumario ul{
+.sumario ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
-.sumario h2{
-    margin-left: 220px;
+
+.sumario li {
+    margin: 0;
 }
-.sumario a:hover{
-    background:darkblue;
+
+.sumario a {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    background: blue;
+    color: white;
+    text-decoration: none;
+}
+
+.sumario a:hover,
+.sumario a:focus-visible {
+    background: darkblue;
+}
+
+.principal {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: stretch;
+    min-height: 280px;
+    margin: 2rem 0;
+    background: #ecc8d4;
+}
+
+.esquerda,
+.direita {
+    display: flex;
+    flex: 1 1 320px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.esquerda {
+    background: #eee8ff;
+    text-align: center;
+}
+
+.esquerda h2,
+.direita h2 {
+    overflow-wrap: anywhere;
+}
+
+.direita {
+    background: #f4eeee;
+}
+
+.direita img {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+}
+
+.texto {
+    width: min(100% - 2rem, 900px);
+    margin: 2rem auto;
+    padding: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.texto h2 {
+    color: darkblue;
+    scroll-margin-top: 1rem;
+}
+
+.texto p {
+    margin: 1rem 0;
+}
+
+@media (max-width: 640px) {
+    .topo {
+        padding: 1.5rem 1rem;
+    }
+
+    .sumario {
+        width: calc(100% - 2rem);
+        margin: 1rem auto;
+    }
+
+    .sumario ul {
+        flex-direction: column;
+    }
+
+    .sumario a {
+        display: block;
+    }
+
+    .principal {
+        margin: 1.5rem 0;
+    }
+
+    .esquerda,
+    .direita {
+        flex-basis: 100%;
+    }
+
+    .texto {
+        width: calc(100% - 2rem);
+        margin: 1rem auto;
+        padding: 0;
+    }
 }

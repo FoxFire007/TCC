@@ -1,29 +1,12 @@
 <?php
-
-$servidor = "localhost";
-$usuario = "root";
-$senha = "";
-$banco = "bd_alunos";
-
-$conexao = new mysqli(
-    $servidor,
-    $usuario,
-    $senha,
-    $banco
-);
-
-if ($conexao->connect_error) {
-    die("Erro na conexão com o banco de dados.");
-}
-
-$conexao->set_charset("utf8mb4");
-
-// Verifica se o formulário enviou o RM
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
     exit("Acesse o formulário de login primeiro.");
 }
 
-$rm = $_POST["rm"] ?? "";
+require_once __DIR__ . '/conexao.php';
+
+$rm = trim($_POST["rm"] ?? "");
 
 // Verifica se o RM contém cinco números
 if (!preg_match('/^[0-9]{5}$/', $rm)) {

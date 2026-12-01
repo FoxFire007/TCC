@@ -1,137 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-/* Isso é padrão pra colocar no CSS */
-*{
-    box-sizing: border-box;
+.fundo {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 320px;
+    background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
 }
-body{
+
+.fundo .texto,
+.fundo .textoDois {
+    flex: 1 1 280px;
     margin: 0;
+    padding: 2rem;
+    align-content: center;
+    color: white;
+    text-align: center;
+}
 
- }
+.fundo h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
 
- /*barra de navegação e logo*/
- .navbar{
+.fundo p {
+    line-height: 1.6;
+}
+
+.separador h2 {
+    padding: 0 1rem;
+    color: purple;
+    font-size: clamp(1.75rem, 5vw, 3.5rem);
+    text-align: center;
+}
+
+.canais {
     display: flex;
-    flex-flow:row wrap;
-    height: 100px;
-    background: white;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.canais > div {
+    display: flex;
+    flex: 1 1 180px;
     justify-content: center;
     align-items: center;
-   /*border-bottom: 2px solid blue;*/
- }
-
- .logo{
-    flex: 20%;
-    /*border: 1px solid red;*/
-    text-align: center;
-    font-family: "Lobster", sans-serif;
-    margin-left: 20%;
- }
-  .menu{
-    flex: 60%;
-    /*border: 1px solid green;*/
-    text-align: right;
-    padding: 20px;
- }
-
-
- /*Editando os links*/
- .menu a {
-    color: darkblue;
-    text-decoration: none;
-    font-size: 30px;
-    padding: 20px 16px;
- }
-
- /*Quando o mouse estiver em cima*/
- .menu a:hover{
-    color:black;
-    border-top: 4px solid darkblue;
- }
-
- .fundo{
-    display: flex;
-    height: 400px;
-    /*background: blue;*/
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
- }
-
- .texto{
-    flex: 40%;
-    color: white;
-    /*background: purple;*/
-    margin-left: 10%;
-    text-align: center;
-    align-content: center;
- }
-
-.imagem{
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
 }
 
-.separador h2{ 
-   color: purple;
-   font-family: "Lobster", sans-serif;
-   text-align: center;
-   font-size: 70px;
+.canais img,
+body > center img {
+    display: block;
+    width: min(100%, 150px);
+    height: auto;
+    border-radius: 18px;
 }
 
- .texto h1{
-    font-family: "Lobster", sans-serif;
-    text-transform: uppercase;
- }
+@media (max-width: 640px) {
+    .fundo {
+        min-height: 0;
+    }
 
-.textoDois{
-    flex: 40%;
-    color: white;
-    /*background: purple;*/
-    margin-right: 10%;
-    text-align: center;
-    justify-content: center;
-    align-content: center;
-}
+    .fundo .texto,
+    .fundo .textoDois {
+        flex-basis: 100%;
+        padding: 1.5rem;
+    }
 
- .textoDois h1{
-    font-family: "Lobster", sans-serif;
-    text-transform: uppercase;
-}
+    .canais {
+        gap: 0.5rem;
+    }
 
-.textoDois{
-    flex: 40%;
-    /*background: white*/
-    margin-right: 10%;
-
- }
-
-.canais{
-    display: flex;
-    flex-flow:row wrap;
-    height: 150px;
-    background: white;
-    justify-content: center;
-    align-items: center;
-   /*border: 2px solid blue;*/
-}
-
-.canal{
-   flex: 33%;
-   justify-content: center;
-}
-
-
-.canalDois{
-   flex: 33%;
-   justify-content: center;
-}
-
-.canalTres{
-   flex: 33%;
-   justify-content: center;
-}
-
-footer{
-   height: 80px;
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    .canais > div {
+        flex-basis: 28%;
+    }
 }

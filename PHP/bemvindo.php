@@ -1,13 +1,18 @@
 <?php
-$nome = $_GET["nome"];
-$rm   = $_GET["rm"];
+$nome = trim($_GET["nome"] ?? "");
+$rm = trim($_GET["rm"] ?? "");
+
+if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
+    http_response_code(400);
+    exit("Faça login para acessar os conteúdos.");
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--Isso serve para usar os arquivos de Css-->
     <link rel="stylesheet" href="../CSS/estilo_php.css">
     <title>Logado</title>
@@ -18,13 +23,12 @@ $rm   = $_GET["rm"];
     <div class="inicio">
     
     <div class="cor">
-    <center><h1> Bem Vindo, <?php echo htmlspecialchars($nome); ?>!</
-    h1>
+    <h1>Bem-vindo, <?php echo htmlspecialchars($nome, ENT_QUOTES, "UTF-8"); ?>!</h1>
     </div>
 
     <div class="navegação">
     <a href="../SobreNos.html">Sobre Nós</a>
-    <a href="#">Serviços</a>
+    <a href="../Login.html">Conteúdos</a>
     <a id="botao" href="../FaleConosco.html">Fale Conosco</a>
     </div>
     </div>
