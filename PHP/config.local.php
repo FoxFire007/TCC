@@ -1,7 +1,7 @@
 <?php
 return [
     'host' => 'localhost',
-    'username' => 'eduia_app',
-    'password' => '1234',
+    'username' => 'root',
+    'password' => '',
     'database' => 'bd_alunos',
 ];
