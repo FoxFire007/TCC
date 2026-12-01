@@ -25,7 +25,7 @@
 
 .separador h2 {
     padding: 0 1rem;
-    color: purple;
+    color: var(--section-heading);
     font-size: clamp(1.75rem, 5vw, 3.5rem);
     text-align: center;
 }

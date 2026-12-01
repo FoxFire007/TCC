@@ -2,13 +2,48 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --text-color: #f3f4f6;
+    --nav-bg: #1b2533;
+    --nav-link: #c7d2fe;
+    --nav-hover: white;
+    --header-start: #1d4ed8;
+    --header-end: #581c87;
+    --hero-heading: white;
+    --section-heading: #d8b4fe;
+    --surface-bg: #1f2937;
+    --border-color: #6b7280;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --page-bg: white;
+    --text-color: #1f2937;
+    --nav-bg: white;
+    --nav-link: darkblue;
+    --nav-hover: black;
+    --header-start: rgb(0, 96, 255);
+    --header-end: rgb(96, 0, 128);
+    --hero-heading: #180f4a;
+    --section-heading: purple;
+    --surface-bg: white;
+    --border-color: black;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text-color);
 }
 
 .navbar {
@@ -18,7 +53,7 @@ body {
     gap: 1rem;
     min-height: 88px;
     padding: 0.75rem 5%;
-    background: white;
+    background: var(--nav-bg);
 }
 
 .logo {
@@ -41,14 +76,14 @@ body {
 
 .menu a {
     padding: 0.65rem 0.75rem;
-    color: darkblue;
+    color: var(--nav-link);
     font-size: 1.1rem;
     text-decoration: none;
 }
 
 .menu a:hover,
 .menu a:focus-visible {
-    color: black;
+    color: var(--nav-hover);
     text-decoration: underline;
     text-underline-offset: 0.3em;
 }
@@ -66,14 +101,32 @@ body {
     color: white;
 }
 
+.theme-toggle {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--nav-link);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: var(--nav-link);
+    color: var(--nav-bg);
+}
+
 .header {
     display: flex;
+    flex-grow: 1;
     flex-flow: row wrap;
     align-items: center;
     justify-content: center;
     min-height: 600px;
     padding: 3rem 5%;
-    background-image: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background-image: linear-gradient(180deg, var(--header-start), var(--header-end));
 }
 
 .headline {
@@ -86,7 +139,7 @@ body {
 
 .headline h2 {
     margin: 0;
-    color: #180f4a;
+    color: var(--hero-heading);
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 900;
 }
@@ -178,7 +231,7 @@ section {
 
 section h2 {
     margin: 0 0 1.5rem;
-    color: purple;
+    color: var(--section-heading);
     font-size: clamp(1.75rem, 4vw, 3rem);
     text-align: center;
 }
@@ -205,8 +258,9 @@ section p {
     max-width: 360px;
     margin: 0;
     padding: 1.25rem;
-    border: 1px solid black;
+    border: 1px solid var(--border-color);
     border-radius: 16px;
+    background: var(--surface-bg);
 }
 
 .card-text img {
@@ -255,6 +309,10 @@ footer {
     .menu a {
         padding: 0.6rem 0.5rem;
         font-size: 1rem;
+    }
+
+    .theme-toggle {
+        padding: 0.6rem 0.5rem;
     }
 
     #botao {

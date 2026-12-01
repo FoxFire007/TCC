@@ -15,6 +15,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--Isso serve para usar os arquivos de Css-->
     <link rel="stylesheet" href="../CSS/estilo_php.css">
+    <script src="../JS/tema.js" defer></script>
     <title>Logado</title>
 </head>
 
@@ -24,6 +25,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
     
     <div class="cor">
     <h1>Bem-vindo, <?php echo htmlspecialchars($nome, ENT_QUOTES, "UTF-8"); ?>!</h1>
+    <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo claro</button>
     </div>
 
     <div class="navegação">
@@ -57,7 +59,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p> Fundamentos e responsabilidade </p>
         <br><br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoUm.html">OPCAO 1<a>
+       <a href="../opcaoUm.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 1</a>
        </div>
         </div>
 
@@ -69,7 +71,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <br><br><br><br><br>
 
         <div class="cubo">
-        <a href="../opcaoDois.html">OPCAO 2</a>
+        <a href="../opcaoDois.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 2</a>
         </div>
 
         </div>
@@ -80,7 +82,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p>Análise e automação de tarefas</p>
         <br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoTres.html">OPCAO 3</a>
+       <a href="../opcaoTres.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 3</a>
         </div>
         </div>
 
@@ -91,7 +93,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p> Assistentes e agentes virtuais </p>
         <br><br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoQuatro.html">OPCAO 4</a>
+       <a href="../opcaoQuatro.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 4</a>
         </div>
         </div>
 

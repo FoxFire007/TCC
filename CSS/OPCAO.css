@@ -2,13 +2,30 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --text-color: #e5e7eb;
+    --content-bg: #1e293b;
+    --heading-color: #c4b5fd;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --page-bg: white;
+    --text-color: #202033;
+    --content-bg: #f1eeff;
+    --heading-color: darkblue;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    color: #202033;
+    background: var(--page-bg);
+    color: var(--text-color);
     font-family: Arial, sans-serif;
 }
 
@@ -18,7 +35,8 @@ body > br,
 }
 
 .topo {
-    padding: 2rem 5%;
+    position: relative;
+    padding: 4rem 5% 2rem;
     background: linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
     text-align: center;
 }
@@ -35,7 +53,7 @@ body > br,
     font-size: clamp(2rem, 6vw, 3.5rem);
 }
 
-.topo a,
+.topo > a[href="#"],
 .top {
     display: none;
 }
@@ -45,12 +63,12 @@ body > br,
     margin: 2rem auto;
     padding: 1.25rem;
     border-radius: 12px;
-    background: #f1eeff;
+    background: var(--content-bg);
 }
 
 .sumario h2 {
     margin: 0 0 1rem;
-    color: darkblue;
+    color: var(--heading-color);
 }
 
 .sumario ul {
@@ -86,7 +104,7 @@ body > br,
     align-items: stretch;
     min-height: 280px;
     margin: 2rem 0;
-    background: #ecc8d4;
+    background: var(--content-bg);
 }
 
 .esquerda,
@@ -100,7 +118,7 @@ body > br,
 }
 
 .esquerda {
-    background: #eee8ff;
+    background: var(--content-bg);
     text-align: center;
 }
 
@@ -110,7 +128,7 @@ body > br,
 }
 
 .direita {
-    background: #f4eeee;
+    background: var(--content-bg);
 }
 
 .direita img {
@@ -129,7 +147,7 @@ body > br,
 }
 
 .texto h2 {
-    color: darkblue;
+    color: var(--heading-color);
     scroll-margin-top: 1rem;
 }
 
@@ -137,9 +155,44 @@ body > br,
     margin: 1rem 0;
 }
 
+.topo .theme-toggle,
+.topo .back-button {
+    position: absolute;
+    top: 1rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.topo .theme-toggle {
+    right: 5%;
+}
+
+.topo .back-button {
+    left: 5%;
+    text-decoration: none;
+}
+
 @media (max-width: 640px) {
     .topo {
-        padding: 1.5rem 1rem;
+        padding: 4rem 1rem 1.5rem;
+    }
+
+    .topo .theme-toggle,
+    .topo .back-button {
+        top: 0.75rem;
+    }
+
+    .topo .theme-toggle {
+        right: 1rem;
+    }
+
+    .topo .back-button {
+        left: 1rem;
     }
 
     .sumario {
