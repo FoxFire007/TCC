@@ -42,7 +42,6 @@ $nome = $aluno['nome'];
     <div class="navegação">
     <a class="home-button" href="../index.html">Início</a>
     <a href="../SobreNos.html">Sobre Nós</a>
-    <a href="bemvindo.php">Conteúdos</a>
     <a id="botao" href="../FaleConosco.html">Fale Conosco</a>
     </div>
     </div>
