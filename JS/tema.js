@@ -1,5 +1,5 @@
 const themeButton = document.querySelector(".theme-toggle");
-const savedTheme = localStorage.getItem("eduia-theme");
+const savedTheme = localStorage.getItem("educia-theme");
 
 if (savedTheme === "light") {
     document.documentElement.dataset.theme = "light";
@@ -16,7 +16,7 @@ updateThemeButton(document.documentElement.dataset.theme || "dark");
 themeButton.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("eduia-theme", nextTheme);
+    localStorage.setItem("educia-theme", nextTheme);
     updateThemeButton(nextTheme);
 });
 

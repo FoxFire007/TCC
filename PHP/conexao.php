@@ -5,7 +5,7 @@ if (!is_file($arquivoConfiguracao)) {
     http_response_code(500);
     exit(
         'Configuração do banco ausente. Copie config.local.example.php para ' .
-        'config.local.php e informe a senha da conta eduia_app.'
+        'config.local.php e informe a senha da conta educia_app.'
     );
 }
 

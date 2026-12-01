@@ -93,7 +93,7 @@ $nome = $aluno['nome'];
 <div class="chao">
         <center>
             <br><br><br><br>
-            <h2 class="direitos">Copyright © 2026 Edu.IA.</h2>
+            <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
             <h3 class="direitos">Todos os direitos reservados.</h3>
             <br><br><br><br>
         </center>
