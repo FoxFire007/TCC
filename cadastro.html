@@ -45,24 +45,6 @@
           <form action="PHP/cadastrar_aluno.php" method="POST">
 
     <div style="margin-bottom: 15px;">
-        <p style="margin: 5px 0; font-weight: bold;">RM:</p>
-
-        
-        <input
-            type="text"
-            id="RM"
-            name="rm"
-            placeholder="Digite seu RM"
-            maxlength="5"
-            pattern="[0-9]{5}"
-            inputmode="numeric"
-            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-            required
-            style="width: 350px; padding: 15px; border-radius: 16px; border: none;"
-        >
-    </div>
-
-    <div style="margin-bottom: 15px;">
         <p style="margin: 5px 0; font-weight: bold;">Nome:</p>
 
         <input
@@ -71,6 +53,24 @@
             name="nome"
             placeholder="Digite seu nome completo"
             maxlength="100"
+            required
+            style="width: 350px; padding: 15px; border-radius: 16px; border: none;"
+        >
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <p style="margin: 5px 0; font-weight: bold;">RM:</p>
+
+        
+        <input
+            type="password"
+            id="RM"
+            name="rm"
+            placeholder="Digite seu RM"
+            maxlength="5"
+            pattern="[0-9]{5}"
+            inputmode="numeric"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
             required
             style="width: 350px; padding: 15px; border-radius: 16px; border: none;"
         >

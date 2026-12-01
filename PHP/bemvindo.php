@@ -7,14 +7,12 @@ $rm   = $_GET["rm"];
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=0">
     <!--Isso serve para usar os arquivos de Css-->
     <link rel="stylesheet" href="../CSS/estilo_php.css">
-
-
     <title>Logado</title>
 </head>
+
 <body>
 
     <div class="inicio">
@@ -31,177 +29,82 @@ $rm   = $_GET["rm"];
     </div>
     </div>
 
+    <br> 
+    <section>
+    <h2> Área de aprendizagem</h2>
+</section>
     <br>
 
     <div class="divisao">
-        <p><strong>12</strong> - Todos os conteúdos de aprendizagem  </p>
+        <p><strong>04</strong> - Todos os conteúdos de aprendizagem são organizados em grupos.</p>
+    </div>
+
+    <div class="caixa">
+   <!--Esse comando põe em lista-->
+   <!--Uso de style none para tirar marcadores da lista-->
+
+        <br><br><br>
+        <center>
+        <div class="grupos">
+        <div class="card">
+        <img src="img_php/robo.png">
+        <br><br>
+        <h3 > O que é IA? </h3>
+        <p> Fundamentos e responsabilidade </p>
+        <br><br><br><br><br>
+        <div class="cubo">
+       <a href="../opcaoUm.html">OPCAO 1<a>
+       </div>
+        </div>
+
+        <div class="card">
+        <img src="img_php/garra.png">
+        <br><br>
+        <h3> Comunicação e Criação </h3>
+        <p> Edição de Imgens e mídias </p>
+        <br><br><br><br><br>
+
+        <div class="cubo">
+        <a href="../opcaoDois.html">OPCAO 2</a>
+        </div>
+
+        </div>
+        <div class="card">
+        <img src="img_php/computador.png">
+        <br><br>
+        <h3> Produtividade e Ferramentas </h3>
+        <p>Análise e automação de tarefas</p>
+        <br><br><br><br>
+        <div class="cubo">
+       <a href="../opcaoTres.html">OPCAO 3</a>
+        </div>
+        </div>
+
+        <div class="card">
+        <img src="img_php/brain-circuit.png">
+        <br><br>
+        <h3> Futuro Profissional </h3>
+        <p> Assistentes e agentes virtuais </p>
+        <br><br><br><br><br>
+        <div class="cubo">
+       <a href="../opcaoQuatro.html">OPCAO 4</a>
+        </div>
+        </div>
+
+       
+       </center>
     </div>
 
     <br><br>
- 
-<div class="grupos-container">
-
-    <!-- GRUPO 1 -->
-    <div class="grupo">
-        <button class="grupo-titulo" onclick="abrirGrupo('grupo1', this)"
-                aria-expanded="false">
-            <h2>Fundamentos da Inteligência Artificial</h2>
-            <span class="seta">▼</span>
-        </button>
-
-        <div id="grupo1" class="grupo-conteudo">
-
-            <div class="card">
-                <h3>O que é IA</h3>
-                <p>Conheça os conceitos fundamentais da inteligência artificial.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Como as IAs funcionam</h3>
-                <p>Entenda como funcionam os sistemas de inteligência artificial.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Ética, privacidade e cuidados</h3>
-                <p>Aprenda sobre o uso responsável da inteligência artificial.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Engenharia de Prompts</h3>
-                <p>Aprenda a elaborar comandos eficientes para as IAs.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- GRUPO 2 -->
-    <div class="grupo">
-        <button class="grupo-titulo" onclick="abrirGrupo('grupo2', this)"
-                aria-expanded="false">
-            <h2>Aplicações da Inteligência Artificial</h2>
-            <span class="seta">▼</span>
-        </button>
-
-        <div id="grupo2" class="grupo-conteudo">
-
-            <div class="card">
-                <h3>Criação e edição de textos</h3>
-                <p>Descubra como utilizar IA na produção de textos.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Pesquisa e curadoria de conteúdo</h3>
-                <p>Aprenda a pesquisar e organizar informações com IA.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Geração e edição de imagens e mídias</h3>
-                <p>Conheça ferramentas de criação de imagens e mídias.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Automação de tarefas repetitivas</h3>
-                <p>Entenda como automatizar atividades utilizando IA.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- GRUPO 3 -->
-    <div class="grupo">
-        <button class="grupo-titulo" onclick="abrirGrupo('grupo3', this)"
-                aria-expanded="false">
-            <h2>IA na prática e no aprendizado</h2>
-            <span class="seta">▼</span>
-        </button>
-
-        <div id="grupo3" class="grupo-conteudo">
-
-            <div class="card">
-                <h3>Análise de dados e planilhas inteligentes</h3>
-                <p>Conheça a utilização da IA na análise de dados.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Assistentes e agentes virtuais</h3>
-                <p>Descubra como funcionam os assistentes virtuais.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Como estudar e aprender mais rápido com IA</h3>
-                <p>Utilize a inteligência artificial como ferramenta de aprendizagem.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-            <div class="card">
-                <h3>Visão de carreira AI-First</h3>
-                <p>Entenda como a IA pode transformar o mercado de trabalho.</p>
-                <a href="#">Saiba mais</a>
-            </div>
-
-        </div>
-    </div>
-
-</div>
-
-
-<script>
-function abrirGrupo(id, botao) {
-
-    const grupos = document.querySelectorAll('.grupo-conteudo');
-    const botoes = document.querySelectorAll('.grupo-titulo');
-
-    const conteudo = document.getElementById(id);
-    const estavaAberto = conteudo.classList.contains('ativo');
-
-    // Fecha todos os grupos
-    grupos.forEach(grupo => {
-        grupo.classList.remove('ativo');
-    });
-
-    botoes.forEach(b => {
-        b.setAttribute('aria-expanded', 'false');
-        b.querySelector('.seta').textContent = '▼';
-    });
-
-    // Abre o grupo selecionado
-    if (!estavaAberto) {
-        conteudo.classList.add('ativo');
-        botao.setAttribute('aria-expanded', 'true');
-        botao.querySelector('.seta').textContent = '▲';
-    }
-
-}
-</script>
-
-
-    <br><br><br>
-
-    <div class="rodape"></div>
-        <footer>
-            
-<br><br><br><br>
-
+    <footer>
 <div class="chao">
         <center>
+            <br><br><br><br>
             <h2 class="direitos">Copyright © 2026 Edu.IA.</h2>
             <h3 class="direitos">Todos os direitos reservados.</h3>
+            <br><br><br><br>
         </center>
 </div>
-
      </footer>
-
 </body>
 </html>
