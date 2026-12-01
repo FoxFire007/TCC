@@ -1,0 +1,114 @@
+/*fonte da letra do título*/
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Mr+Dafoe&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+/* Isso é padrão pra colocar no CSS */
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+
+ }
+
+.topo p{
+ color: darkblue; 
+ font-size:20px;  
+ margin-left: 0px;
+
+}
+
+.top a{
+    display: inline-block;
+    background: blue;
+    color:blue;
+    text-decoration: none;
+    padding-righ: 70px;
+    padding-left: 180px;
+    font-size: 2px;
+    margin-down: 20px;
+}
+
+.topo a{
+    display: inline-block;
+    background: blue;
+    color:blue;
+    text-decoration: none;
+    padding-righ: 70px;
+    padding-left: 140px;
+    border-radius: 10px;
+    font-size: 4px;
+    margin-down: 20px;
+}
+
+.topo {
+    margin-top: 10px;
+    margin-left:220px;
+}
+
+.principal{
+    display:flex;
+    height: 450px;
+    background: #ecc8d4;
+    margin-top: -4px;
+
+}
+
+.esquerda{
+    display: flex;
+    width: 50%;
+    background: blue;
+}
+
+.direita{
+    display: flex;
+    width:50%;
+    background:red;
+}
+
+.direita img{
+    width: 100%;
+}
+
+.texto{
+    display:column;
+    height: 450px;
+    background: #ecc8d4;
+    margin-top: -7px;
+}
+
+.texto h2{
+    font-family: "Lobster", sans-serif;
+    color: darkblue;
+}
+
+.texto h2, p{
+    margin-left: 80px;
+    margin-right: 80px;
+
+}
+
+.sumario a{
+    text-decoration: none;
+    border: 1px solid black;
+    margin-left:180px;
+    padding-left: 150px;
+    background: blue;
+    color:white;
+    border-radius: 10px 0px 0px 10px;
+    font-size: 25px;
+
+}
+
+/*Isso tira os marcadores de bolinha da lista*/
+.sumario ul{
+    list-style: none;
+}
+.sumario h2{
+    margin-left: 220px;
+}
+.sumario a:hover{
+    background:darkblue;
+}
