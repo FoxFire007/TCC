@@ -1,7 +1,11 @@
 <?php
+$redirecionarLogin = static function (string $status): void {
+    header("Location: ../Login.html?status=" . urlencode($status) . "#login", true, 303);
+    exit;
+};
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    http_response_code(405);
-    exit("Acesse o formulário de login primeiro.");
+    $redirecionarLogin("requisicao_invalida");
 }
 
 require_once __DIR__ . '/iniciar_sessao.php';
@@ -10,8 +14,8 @@ require_once __DIR__ . '/conexao.php';
 $rm = trim($_POST["rm"] ?? "");
 
 // Verifica se o RM contém cinco números
-if (!preg_match('/^[0-9]{5}$/', $rm)) {
-    exit("Digite um RM válido com cinco números.");
+if (strlen($rm) !== 5 || !ctype_digit($rm)) {
+    $redirecionarLogin("rm_invalido");
 }
 
 // Prepara a consulta
@@ -23,7 +27,8 @@ $stmt = $conexao->prepare($sql);
 
 if ($stmt === false) {
     error_log("Erro SQL: " . $conexao->error);
-    exit("Não foi possível realizar a consulta.");
+    $conexao->close();
+    $redirecionarLogin("erro");
 }
 
 // Envia o RM para a consulta
@@ -32,13 +37,17 @@ $stmt->bind_param("s", $rm);
 // Executa a consulta
 if (!$stmt->execute()) {
     error_log("Erro na execução: " . $stmt->error);
-    exit("Não foi possível consultar o aluno.");
+    $stmt->close();
+    $conexao->close();
+    $redirecionarLogin("erro");
 }
 
 // Armazena o resultado
 if (!$stmt->store_result()) {
     error_log("Erro ao armazenar resultado: " . $stmt->error);
-    exit("Não foi possível processar o resultado.");
+    $stmt->close();
+    $conexao->close();
+    $redirecionarLogin("erro");
 }
 
 // Verifica se encontrou o aluno
@@ -52,8 +61,7 @@ if ($stmt->num_rows > 0) {
 
     if (!session_regenerate_id(true)) {
         error_log("Não foi possível renovar a sessão após o login.");
-        http_response_code(500);
-        exit("Não foi possível iniciar sua sessão.");
+        $redirecionarLogin("sessao_falhou");
     }
 
     $_SESSION['aluno'] = [
@@ -61,17 +69,12 @@ if ($stmt->num_rows > 0) {
         'rm' => $rmEncontrado,
     ];
 
-    header("Location: ../index.html");
+    header("Location: ../index.html", true, 303);
     exit;
-
-} else {
-
-    echo "RM não encontrado.";
 
 }
 
 $stmt->close();
 $conexao->close();
-
+$redirecionarLogin("rm_nao_encontrado");
 ?>
- 

@@ -44,7 +44,9 @@
             <h2>Acesse sua conta</h2>
             <br>
             
-            <form action="PHP/verificar.php" method="POST">
+            <form id="login" action="PHP/verificar.php" method="POST">
+
+                <div id="mensagem-login" class="form-message" tabindex="-1" hidden></div>
 
                 <div style="margin-bottom: 15px;">
                     <label for="RM" style="display: block; margin: 5px 0; font-weight: bold;">RM:</label>
@@ -64,4 +66,28 @@
         </center>
      </footer>
     
+    <script>
+        const mensagensLogin = new Map([
+            ["rm_invalido", ["O RM deve conter exatamente cinco números.", "error"]],
+            ["rm_nao_encontrado", ["RM não encontrado.", "error"]],
+            ["requisicao_invalida", ["Acesse esta página pelo formulário de login.", "error"]],
+            ["sessao_falhou", ["Não foi possível iniciar sua sessão. Tente novamente.", "error"]],
+            ["erro", ["Não foi possível realizar o login. Tente novamente mais tarde.", "error"]]
+        ]);
+
+        const statusLogin = new URLSearchParams(window.location.search).get("status");
+        const mensagemLogin = document.getElementById("mensagem-login");
+        const mensagem = mensagensLogin.get(statusLogin);
+
+        if (mensagem) {
+            const [texto, tipo] = mensagem;
+            mensagemLogin.textContent = texto;
+            mensagemLogin.classList.add(tipo);
+            mensagemLogin.setAttribute("role", tipo === "error" ? "alert" : "status");
+            mensagemLogin.hidden = false;
+            mensagemLogin.focus();
+        }
+    </script>
+
     </body>
+</html>
