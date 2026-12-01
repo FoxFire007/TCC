@@ -1,11 +1,22 @@
 <?php
-$nome = trim($_GET["nome"] ?? "");
-$rm = trim($_GET["rm"] ?? "");
+require_once __DIR__ . '/iniciar_sessao.php';
+header('Cache-Control: no-store, private');
 
-if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
-    http_response_code(400);
-    exit("Faça login para acessar os conteúdos.");
+$aluno = $_SESSION['aluno'] ?? null;
+
+if (
+    !is_array($aluno) ||
+    !isset($aluno['nome'], $aluno['rm']) ||
+    !is_string($aluno['nome']) ||
+    trim($aluno['nome']) === '' ||
+    !is_string($aluno['rm']) ||
+    !preg_match('/^[0-9]{5}$/', $aluno['rm'])
+) {
+    header('Location: ../Login.html');
+    exit;
 }
+
+$nome = $aluno['nome'];
 ?>
 
 <!DOCTYPE html>
@@ -29,8 +40,9 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
     </div>
 
     <div class="navegação">
+    <a class="home-button" href="../index.html">Início</a>
     <a href="../SobreNos.html">Sobre Nós</a>
-    <a href="../Login.html">Conteúdos</a>
+    <a href="bemvindo.php">Conteúdos</a>
     <a id="botao" href="../FaleConosco.html">Fale Conosco</a>
     </div>
     </div>
@@ -59,7 +71,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p> Fundamentos e responsabilidade </p>
         <br><br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoUm.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 1</a>
+       <a href="../opcaoUm.html">OPCAO 1</a>
        </div>
         </div>
 
@@ -71,7 +83,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <br><br><br><br><br>
 
         <div class="cubo">
-        <a href="../opcaoDois.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 2</a>
+        <a href="../opcaoDois.html">OPCAO 2</a>
         </div>
 
         </div>
@@ -82,7 +94,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p>Análise e automação de tarefas</p>
         <br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoTres.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 3</a>
+       <a href="../opcaoTres.html">OPCAO 3</a>
         </div>
         </div>
 
@@ -93,7 +105,7 @@ if ($nome === "" || !preg_match('/^[0-9]{5}$/', $rm)) {
         <p> Assistentes e agentes virtuais </p>
         <br><br><br><br><br>
         <div class="cubo">
-       <a href="../opcaoQuatro.html?nome=<?php echo rawurlencode($nome); ?>&amp;rm=<?php echo rawurlencode($rm); ?>">OPCAO 4</a>
+       <a href="../opcaoQuatro.html">OPCAO 4</a>
         </div>
         </div>
 

@@ -75,6 +75,54 @@ body {
     text-decoration: underline;
 }
 
+.navegação .home-button {
+    border-radius: 12px;
+    background: darkblue;
+    color: white;
+}
+
+.account-menu {
+    position: relative;
+    align-self: center;
+}
+
+.account-menu summary {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--link-color);
+    cursor: pointer;
+    list-style: none;
+}
+
+.account-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-menu summary svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+}
+
+.account-menu > a {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: max-content;
+    border-radius: 8px;
+    background: var(--surface-bg);
+}
+
+.account-menu[hidden] {
+    display: none;
+}
+
 #botao {
     border-radius: 12px;
     background: darkblue;

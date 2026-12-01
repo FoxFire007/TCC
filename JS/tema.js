@@ -21,12 +21,63 @@ themeButton.addEventListener("click", () => {
 });
 
 const backLink = document.querySelector(".back-button");
-if (backLink) {
-    const params = new URLSearchParams(window.location.search);
-    const nome = params.get("nome");
-    const rm = params.get("rm");
+const scriptUrl = new URL(document.currentScript.src);
+const phpUrl = (file) => new URL(`../PHP/${file}`, scriptUrl);
+const accountHost = document.querySelector(".menu, .navegação");
+let accountMenu = null;
 
-    if (nome && /^[0-9]{5}$/.test(rm || "")) {
-        backLink.href = `PHP/bemvindo.php?${new URLSearchParams({ nome, rm })}`;
-    }
+if (accountHost) {
+    accountMenu = document.createElement("details");
+    accountMenu.className = "account-menu";
+    accountMenu.hidden = true;
+    accountMenu.innerHTML = `
+        <summary aria-label="Conta conectada" title="Conta conectada">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"></path>
+            </svg>
+        </summary>
+        <a href="${phpUrl("sair.php").href}">Deslogar</a>
+    `;
+    accountHost.append(accountMenu);
 }
+
+fetch(phpUrl("sessao.php"), { credentials: "same-origin", cache: "no-store" })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error(`Falha ao verificar a sessão (${response.status}).`);
+        }
+        return response.json();
+    })
+    .then(({ authenticated }) => {
+        if (!authenticated) {
+            return;
+        }
+
+        document.querySelectorAll("a[href]").forEach((link) => {
+            const destino = new URL(link.href, window.location.href);
+            const texto = link.textContent.trim().toLocaleLowerCase("pt-BR");
+
+            if (destino.pathname.endsWith("/Login.html")) {
+                if (texto === "conteúdos") {
+                    link.href = phpUrl("bemvindo.php").href;
+                } else if (texto === "login") {
+                    link.hidden = true;
+                }
+            }
+
+            if (destino.pathname.endsWith("/cadastro.html")) {
+                link.hidden = true;
+            }
+        });
+
+        if (backLink) {
+            backLink.href = phpUrl("bemvindo.php").href;
+        }
+
+        if (accountMenu) {
+            accountMenu.hidden = false;
+        }
+    })
+    .catch((error) => {
+        console.error("Não foi possível verificar o estado do login.", error);
+    });

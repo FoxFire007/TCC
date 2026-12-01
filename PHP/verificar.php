@@ -4,6 +4,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit("Acesse o formulário de login primeiro.");
 }
 
+require_once __DIR__ . '/iniciar_sessao.php';
 require_once __DIR__ . '/conexao.php';
 
 $rm = trim($_POST["rm"] ?? "");
@@ -46,17 +47,21 @@ if ($stmt->num_rows > 0) {
     $stmt->bind_result($nome, $rmEncontrado);
     $stmt->fetch();
 
-    // Fecha a consulta e a conexão antes do redirecionamento
     $stmt->close();
     $conexao->close();
 
-    header(
-        "Location: bemvindo.php?nome=" .
-        urlencode($nome) .
-        "&rm=" .
-        urlencode($rmEncontrado)
-    );
+    if (!session_regenerate_id(true)) {
+        error_log("Não foi possível renovar a sessão após o login.");
+        http_response_code(500);
+        exit("Não foi possível iniciar sua sessão.");
+    }
 
+    $_SESSION['aluno'] = [
+        'nome' => $nome,
+        'rm' => $rmEncontrado,
+    ];
+
+    header("Location: bemvindo.php");
     exit;
 
 } else {
