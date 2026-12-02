@@ -384,19 +384,6 @@ section p {
     display: none;
 }
 
-footer {
-    min-height: 80px;
-    padding: 0.75rem 1rem;
-    background: linear-gradient(180deg, var(--header-start), var(--header-end));
-    text-align: center;
-}
-
-.direitos {
-    margin: 0.25rem;
-    color: white;
-    font-size: 1rem;
-}
-
 .welcome-banner {
     padding: 1rem 5%;
     background: linear-gradient(90deg, var(--header-start), var(--header-end));

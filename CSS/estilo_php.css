@@ -266,20 +266,6 @@ section h2 {
     line-height: 1.5;
 }
 
-footer {
-    margin-top: 0;
-    min-height: 120px;
-    padding: 1.5rem 1rem;
-    background: linear-gradient(180deg, var(--header-start), var(--header-end));
-    color: white;
-    text-align: center;
-}
-
-footer h2,
-footer h3 {
-    margin: 0.25rem 0;
-}
-
 @media (max-width: 600px) {
     .card {
         flex-basis: 100%;

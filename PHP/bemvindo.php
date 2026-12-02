@@ -26,6 +26,7 @@ $nome = $aluno['nome'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--Isso serve para usar os arquivos de Css-->
     <link rel="stylesheet" href="../CSS/estilo_php.css">
+    <link rel="stylesheet" href="../CSS/footer.css">
     <script src="../JS/tema.js" defer></script>
     <title>Logado</title>
 </head>
@@ -86,8 +87,10 @@ $nome = $aluno['nome'];
     </main>
 
     <footer>
-        <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
-        <h3 class="direitos">Todos os direitos reservados.</h3>
+        <center>    
+            <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
+            <h3 class="direitos">Todos os direitos reservados.</h3>
+        </center>
     </footer>
 </body>
 </html>
