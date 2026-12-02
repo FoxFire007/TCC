@@ -376,6 +376,7 @@ section p {
 }
 
 .card-text p {
+    color: var(--text-color);
     line-height: 1.6;
 }
 

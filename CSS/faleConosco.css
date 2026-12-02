@@ -45,7 +45,14 @@
     align-items: center;
 }
 
-.canais img,
+.canais img {
+    display: block;
+    width: min(100%, 120px);
+    height: 120px;
+    border-radius: 18px;
+    object-fit: contain;
+}
+
 body > center img {
     display: block;
     width: min(100%, 150px);
