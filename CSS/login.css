@@ -1,23 +1,27 @@
-/* Isso é padrão pra colocar no CSS */
-*{
+* {
     box-sizing: border-box;
 }
-body{
+
+body {
     margin: 0;
+    background: #f3f0e5;
+    color: #343831;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
 
- }
-
- .navegar{
+.navegar {
     display: flex;
-    flex-flow:row wrap;
-    height: 100px;
-    background: #f3f9ec;
+    flex-flow: row wrap;
+    min-height: 88px;
     justify-content: center;
     align-items: center;
- }
+    background: #faf8ef;
+}
 
- footer{
-    height: 80px;
-    background:linear-gradient(180deg, #315f0b, #0b0f08);
- }
-
+footer {
+    min-height: 80px;
+    padding: 1rem;
+    background: #eeede2;
+    color: #343831;
+    text-align: center;
+}

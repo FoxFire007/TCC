@@ -1,14 +1,18 @@
 footer {
     box-sizing: border-box;
     min-height: 80px;
-    padding: 0.75rem 1rem;
-    background: linear-gradient(180deg, var(--header-start), var(--header-end));
-    color: var(--header-foreground, white);
+    margin-top: auto;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color, #d6dacd);
+    background: linear-gradient(90deg, var(--footer-start, #e7eadc), var(--footer-end, #f1eee2));
+    color: var(--text-color, #343831);
     text-align: center;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 6%);
 }
 
 footer h2,
 footer h3 {
     margin: 0.25rem;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
 }

@@ -2,7 +2,9 @@
     display: flex;
     flex-wrap: wrap;
     min-height: 320px;
-    background: linear-gradient(180deg, var(--header-start), var(--header-end));
+    background: linear-gradient(135deg, var(--hero-start, #e4ead9), var(--hero-end, #f3f0e5));
+    color: var(--header-foreground, #30372e);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .fundo .texto,
@@ -11,7 +13,7 @@
     margin: 0;
     padding: 2rem;
     align-content: center;
-    color: var(--header-foreground);
+    color: inherit;
     text-align: center;
 }
 
@@ -20,7 +22,7 @@
 }
 
 .fundo p {
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .separador h2 {
@@ -43,6 +45,19 @@
     flex: 1 1 180px;
     justify-content: center;
     align-items: center;
+    max-width: 240px;
+    min-height: 170px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface-bg);
+    box-shadow: 0 0 14px var(--accent-glow);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.canais > div:hover {
+    transform: translateY(-3px);
+    border-color: var(--section-heading);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 12%), 0 0 18px var(--accent-glow);
 }
 
 .canais img {

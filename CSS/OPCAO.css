@@ -4,30 +4,38 @@
 
 :root {
     color-scheme: dark;
-    --page-bg: #0b0f08;
-    --text-color: #f3f7ef;
-    --content-bg: #171f13;
-    --heading-color: #a8fa69;
-    --button-bg: #7cf802;
-    --button-hover: #67cf00;
-    --button-text: #11170d;
-    --header-start: #315f0b;
-    --header-end: #0b0f08;
-    --header-foreground: #f3f7ef;
+    --page-bg: #141512;
+    --text-color: #e9e8e2;
+    --content-bg: #1d1e1a;
+    --heading-color: #aeb68c;
+    --link-color: #c2c6ad;
+    --border-color: #35362f;
+    --button-bg: #929f76;
+    --button-hover: #a2ae83;
+    --button-text: #20211c;
+    --hero-bg: #22231f;
+    --hero-start: #272822;
+    --hero-end: #20211d;
+    --hero-foreground: #e9e8df;
+    --accent-glow: rgb(167 181 117 / 10%);
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
-    --page-bg: #ffffff;
-    --text-color: #17210f;
-    --content-bg: #f3f9ec;
-    --heading-color: #315f0b;
-    --button-bg: #7cf802;
-    --button-hover: #67cf00;
-    --button-text: #11170d;
-    --header-start: #7cf802;
-    --header-end: #f4ffe9;
-    --header-foreground: #17210f;
+    --page-bg: #f3f0e5;
+    --text-color: #343831;
+    --content-bg: #eeede3;
+    --heading-color: #5d664b;
+    --link-color: #59614c;
+    --border-color: #d5d4c9;
+    --button-bg: #83906f;
+    --button-hover: #758261;
+    --button-text: #24271f;
+    --hero-bg: #e9e9df;
+    --hero-start: #e4e6dc;
+    --hero-end: #f3f0e5;
+    --hero-foreground: #34372e;
+    --accent-glow: rgb(96 105 70 / 10%);
 }
 
 html {
@@ -50,7 +58,8 @@ body {
     margin: 0;
     background: var(--page-bg);
     color: var(--text-color);
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
 }
 
 body > br,
@@ -60,22 +69,29 @@ body > br,
 
 .topo {
     position: relative;
-    padding: 4rem 5% 2rem;
-    background: linear-gradient(180deg, var(--header-start), var(--header-end));
+    padding: 4rem 5% 2.5rem;
+    background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+    color: var(--hero-foreground);
     text-align: center;
+    border-bottom: 1px solid var(--border-color);
     animation: rise-in 500ms ease-out both;
 }
 
 .topo p {
     margin: 0 0 0.5rem;
-    color: var(--header-foreground);
-    font-size: 1.1rem;
+    color: var(--heading-color);
+    font-family: Consolas, monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px var(--accent-glow);
 }
 
 .topo h1 {
     margin: 0;
-    color: var(--header-foreground);
+    color: var(--hero-foreground);
     font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: -0.035em;
 }
 
 .topo > a[href="#"],
@@ -86,15 +102,17 @@ body > br,
 .sumario {
     width: min(100% - 2rem, 900px);
     margin: 2rem auto;
-    padding: 1.25rem;
-    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--heading-color);
+    border-radius: 16px;
     background: var(--content-bg);
     animation: rise-in 500ms 80ms ease-out both;
     transition: box-shadow 220ms ease;
 }
 
 .sumario:hover {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
 }
 
 .sumario h2 {
@@ -118,16 +136,18 @@ body > br,
 .sumario a {
     display: inline-block;
     padding: 0.7rem 1rem;
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--button-bg);
     color: var(--button-text);
     text-decoration: none;
+    box-shadow: 0 0 14px var(--accent-glow);
     transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .sumario a:hover,
 .sumario a:focus-visible {
     background: var(--button-hover);
+    box-shadow: 0 0 20px var(--accent-glow);
     transform: translateY(-2px);
 }
 
@@ -136,14 +156,16 @@ body > br,
     flex-flow: row wrap;
     align-items: stretch;
     min-height: 280px;
-    margin: 2rem 0;
+    margin: 2rem auto;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
     background: var(--content-bg);
     animation: rise-in 500ms 140ms ease-out both;
     transition: box-shadow 220ms ease;
 }
 
 .principal:hover {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
 }
 
 .esquerda,
@@ -157,7 +179,6 @@ body > br,
 }
 
 .esquerda {
-    background: var(--content-bg);
     text-align: center;
 }
 
@@ -166,14 +187,16 @@ body > br,
     overflow-wrap: anywhere;
 }
 
-.direita {
-    background: var(--content-bg);
+.esquerda h2 {
+    color: var(--heading-color);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .direita img {
     display: block;
     width: 100%;
     max-height: 360px;
+    border-radius: 16px;
     object-fit: cover;
     transition: transform 350ms ease;
 }
@@ -185,8 +208,12 @@ body > br,
 .texto {
     width: min(100% - 2rem, 900px);
     margin: 2rem auto;
-    padding: 1rem;
-    line-height: 1.7;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--heading-color);
+    border-radius: 16px;
+    background: var(--content-bg);
+    line-height: 1.8;
     overflow-wrap: anywhere;
     animation: rise-in 500ms 180ms ease-out both;
 }
@@ -205,10 +232,10 @@ body > br,
     position: absolute;
     top: 1rem;
     padding: 0.65rem 1rem;
-    border: 1px solid var(--header-foreground);
-    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
     background: transparent;
-    color: var(--header-foreground);
+    color: var(--hero-foreground);
     font: inherit;
     cursor: pointer;
     transition: background-color 180ms ease, transform 180ms ease;
@@ -216,15 +243,24 @@ body > br,
 
 .topo .theme-toggle:hover,
 .topo .back-button:hover {
-    background: rgb(255 255 255 / 14%);
+    background: rgb(255 255 255 / 10%);
     transform: translateY(-1px);
 }
 
 .topo .theme-toggle:focus-visible,
 .topo .back-button:focus-visible,
 .sumario a:focus-visible {
-    outline: 2px solid var(--header-foreground);
+    outline: 2px solid var(--heading-color);
     outline-offset: 3px;
+}
+
+.topo .theme-toggle {
+    right: 5%;
+}
+
+.topo .back-button {
+    left: 5%;
+    text-decoration: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -240,15 +276,6 @@ body > br,
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
-}
-
-.topo .theme-toggle {
-    right: 5%;
-}
-
-.topo .back-button {
-    left: 5%;
-    text-decoration: none;
 }
 
 @media (max-width: 640px) {
@@ -294,6 +321,6 @@ body > br,
     .texto {
         width: calc(100% - 2rem);
         margin: 1rem auto;
-        padding: 0;
+        padding: 1rem;
     }
 }
