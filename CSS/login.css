@@ -11,13 +11,13 @@ body{
     display: flex;
     flex-flow:row wrap;
     height: 100px;
-    background: white;
+    background: #f3f9ec;
     justify-content: center;
     align-items: center;
  }
 
  footer{
     height: 80px;
-    background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+    background:linear-gradient(180deg, #315f0b, #0b0f08);
  }
 

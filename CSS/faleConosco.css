@@ -11,7 +11,7 @@
     margin: 0;
     padding: 2rem;
     align-content: center;
-    color: white;
+    color: var(--header-foreground);
     text-align: center;
 }
 

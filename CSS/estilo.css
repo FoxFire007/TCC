@@ -4,36 +4,40 @@
 
 :root {
     color-scheme: dark;
-    --page-bg: #0f172a;
-    --text-color: #f3f4f6;
-    --nav-bg: #1b2533;
-    --nav-link: #c7d2fe;
-    --nav-hover: white;
-    --header-start: #0060ff;
-    --header-end: #600080;
+    --page-bg: #0b0f08;
+    --text-color: #f3f7ef;
+    --nav-bg: #141a10;
+    --nav-link: #c9ff9b;
+    --nav-hover: #7cf802;
+    --header-start: #315f0b;
+    --header-end: #0b0f08;
+    --header-foreground: #f3f7ef;
     --hero-heading: white;
-    --section-heading: #c4b5fd;
-    --surface-bg: #1f2937;
-    --border-color: #6b7280;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
+    --section-heading: #a8fa69;
+    --surface-bg: #171f13;
+    --border-color: #527438;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
     --page-bg: #ffffff;
-    --text-color: #1f2937;
+    --text-color: #17210f;
     --nav-bg: white;
-    --nav-link: darkblue;
-    --nav-hover: black;
-    --header-start: #0060ff;
-    --header-end: #600080;
-    --hero-heading: #180f4a;
-    --section-heading: #581c87;
-    --surface-bg: #f3f4f6;
-    --border-color: black;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
+    --nav-link: #315f0b;
+    --nav-hover: #315f0b;
+    --header-start: #7cf802;
+    --header-end: #f4ffe9;
+    --header-foreground: #17210f;
+    --hero-heading: #17210f;
+    --section-heading: #315f0b;
+    --surface-bg: #f3f9ec;
+    --border-color: #a8c88e;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
 }
 
 html {
@@ -140,13 +144,13 @@ a[hidden] {
     margin-left: 0.5rem;
     border-radius: 12px;
     background: var(--button-bg);
-    color: white;
+    color: var(--button-text);
 }
 
 #botao:hover,
 #botao:focus-visible {
     background: var(--button-hover);
-    color: white;
+    color: var(--button-text);
 }
 
 .theme-toggle {
@@ -198,7 +202,7 @@ a[hidden] {
 }
 
 .headline p {
-    color: white;
+    color: var(--header-foreground);
     text-align: center;
     font-size: 1rem;
 }
@@ -222,7 +226,7 @@ a[hidden] {
     padding: 0.9rem 1.25rem;
     border: 0;
     border-radius: 12px;
-    color: white;
+    color: var(--button-text);
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
@@ -387,7 +391,7 @@ section p {
 .welcome-banner {
     padding: 1rem 5%;
     background: linear-gradient(90deg, var(--header-start), var(--header-end));
-    color: white;
+    color: var(--header-foreground);
     font-size: clamp(1.1rem, 2.5vw, 1.5rem);
     font-weight: 700;
     text-align: center;

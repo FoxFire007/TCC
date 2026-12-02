@@ -4,26 +4,30 @@
 
 :root {
     color-scheme: dark;
-    --page-bg: #0f172a;
-    --text-color: #f3f4f6;
-    --content-bg: #1f2937;
-    --heading-color: #c4b5fd;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
-    --header-start: #0060ff;
-    --header-end: #600080;
+    --page-bg: #0b0f08;
+    --text-color: #f3f7ef;
+    --content-bg: #171f13;
+    --heading-color: #a8fa69;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
+    --header-start: #315f0b;
+    --header-end: #0b0f08;
+    --header-foreground: #f3f7ef;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
     --page-bg: #ffffff;
-    --text-color: #1f2937;
-    --content-bg: #f3f4f6;
-    --heading-color: #581c87;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
-    --header-start: #0060ff;
-    --header-end: #600080;
+    --text-color: #17210f;
+    --content-bg: #f3f9ec;
+    --heading-color: #315f0b;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
+    --header-start: #7cf802;
+    --header-end: #f4ffe9;
+    --header-foreground: #17210f;
 }
 
 html {
@@ -51,13 +55,13 @@ body > br,
 
 .topo p {
     margin: 0 0 0.5rem;
-    color: white;
+    color: var(--header-foreground);
     font-size: 1.1rem;
 }
 
 .topo h1 {
     margin: 0;
-    color: white;
+    color: var(--header-foreground);
     font-size: clamp(2rem, 6vw, 3.5rem);
 }
 
@@ -97,7 +101,7 @@ body > br,
     padding: 0.7rem 1rem;
     border-radius: 8px;
     background: var(--button-bg);
-    color: white;
+    color: var(--button-text);
     text-decoration: none;
 }
 
@@ -168,10 +172,10 @@ body > br,
     position: absolute;
     top: 1rem;
     padding: 0.65rem 1rem;
-    border: 1px solid white;
+    border: 1px solid var(--header-foreground);
     border-radius: 8px;
     background: transparent;
-    color: white;
+    color: var(--header-foreground);
     font: inherit;
     cursor: pointer;
 }

@@ -4,30 +4,34 @@
 
 :root{
     color-scheme: dark;
-    --page-bg: #0f172a;
-    --text-color: #f3f4f6;
-    --surface-bg: #1f2937;
-    --heading-color: #c4b5fd;
-    --link-color: #c7d2fe;
-    --border-color: #6b7280;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
-    --header-start: #0060ff;
-    --header-end: #600080;
+    --page-bg: #0b0f08;
+    --text-color: #f3f7ef;
+    --surface-bg: #171f13;
+    --heading-color: #a8fa69;
+    --link-color: #c9ff9b;
+    --border-color: #527438;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
+    --header-start: #315f0b;
+    --header-end: #0b0f08;
+    --header-foreground: #f3f7ef;
 }
 
 :root[data-theme="light"]{
     color-scheme: light;
     --page-bg: #ffffff;
-    --text-color: #1f2937;
-    --surface-bg: #f3f4f6;
-    --heading-color: #581c87;
-    --link-color: #3730a3;
-    --border-color: #d1d5db;
-    --button-bg: #4f46e5;
-    --button-hover: #4338ca;
-    --header-start: #0060ff;
-    --header-end: #600080;
+    --text-color: #17210f;
+    --surface-bg: #f3f9ec;
+    --heading-color: #315f0b;
+    --link-color: #315f0b;
+    --border-color: #a8c88e;
+    --button-bg: #7cf802;
+    --button-hover: #67cf00;
+    --button-text: #11170d;
+    --header-start: #7cf802;
+    --header-end: #f4ffe9;
+    --header-foreground: #17210f;
 }
 
 body {
@@ -52,7 +56,7 @@ main {
     margin: 0;
     padding: 4rem 1rem 1.5rem;
     background: linear-gradient(180deg, var(--header-start), var(--header-end));
-    color: white;
+    color: var(--header-foreground);
     font-size: clamp(1.75rem, 5vw, 3rem);
     text-align: center;
     overflow-wrap: anywhere;
@@ -91,7 +95,7 @@ main {
 
 .menu a:hover,
 .menu a:focus-visible {
-    color: white;
+    color: var(--heading-color);
     text-decoration: underline;
     text-underline-offset: 0.3em;
 }
@@ -138,7 +142,7 @@ main {
 .navegação .home-button {
     border-radius: 12px;
     background: var(--button-bg);
-    color: white;
+    color: var(--button-text);
 }
 
 .navegação .home-button:hover,
@@ -193,7 +197,7 @@ main {
 #botao {
     border-radius: 12px;
     background: var(--button-bg);
-    color: white;
+    color: var(--button-text);
 }
 
 section {

@@ -36,7 +36,7 @@ body{
 }
 
 .voltar:hover a{
-   color: cyan;
+   color: #7cf802;
 }
 
 .login{
@@ -50,13 +50,14 @@ body{
    font-family: "Lobster", sans-serif;
    text-transform: uppercase;
     border-radius: 5px;
-    background-color: blueviolet;
+    background-color: #7cf802;
+    color: #11170d;
 
 }
 
 .login:hover{
-   background: rgb(48, 1, 78);
-   color: white;
+   background: #67cf00;
+   color: #11170d;
 }
 
 .login a{
@@ -84,8 +85,8 @@ body{
 }
 
 .cadastro:hover{
-   background-color: rgb(189, 181, 181);
-   color: white;
+   background-color: #eaffd6;
+   color: #11170d;
 }
 
 /*cards */
@@ -100,7 +101,7 @@ body{
    width: 30%;
    margin: 1%;
    padding: 20px;
-   border: 1px solid black;
+   border: 1px solid #527438;
    border-radius: 10px;
    /*seta do cursor fica ativada quando estiver em cima*/
    cursor: pointer;
@@ -110,8 +111,8 @@ body{
 }
 
 .card-text:hover{
-   background: pink;
-   color: white;
+   background: #7cf802;
+   color: #11170d;
    padding: 40px;
 }
 
@@ -127,5 +128,6 @@ body{
 
 footer{
    height: 80px;
-   background:linear-gradient(180deg, rgb(0, 96, 255), rgb(96, 0, 128));
+   background:linear-gradient(180deg, #315f0b, #0b0f08);
+   color: #f3f7ef;
 }
