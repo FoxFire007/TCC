@@ -36,7 +36,7 @@ $nome = $aluno['nome'];
     <nav class="navbar">
         <div class="logo">
             <a href="../index.html">
-                <img src="../img/arceusBranco.png" alt="Educ.IA - página inicial">
+                <img src="../img/Logo.png" alt="Educ.IA - página inicial">
             </a>
         </div>
 
