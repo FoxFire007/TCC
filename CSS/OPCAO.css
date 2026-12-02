@@ -34,6 +34,18 @@ html {
     scroll-behavior: smooth;
 }
 
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 body {
     margin: 0;
     background: var(--page-bg);
@@ -51,6 +63,7 @@ body > br,
     padding: 4rem 5% 2rem;
     background: linear-gradient(180deg, var(--header-start), var(--header-end));
     text-align: center;
+    animation: rise-in 500ms ease-out both;
 }
 
 .topo p {
@@ -76,6 +89,12 @@ body > br,
     padding: 1.25rem;
     border-radius: 12px;
     background: var(--content-bg);
+    animation: rise-in 500ms 80ms ease-out both;
+    transition: box-shadow 220ms ease;
+}
+
+.sumario:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
 .sumario h2 {
@@ -103,11 +122,13 @@ body > br,
     background: var(--button-bg);
     color: var(--button-text);
     text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .sumario a:hover,
 .sumario a:focus-visible {
     background: var(--button-hover);
+    transform: translateY(-2px);
 }
 
 .principal {
@@ -117,6 +138,12 @@ body > br,
     min-height: 280px;
     margin: 2rem 0;
     background: var(--content-bg);
+    animation: rise-in 500ms 140ms ease-out both;
+    transition: box-shadow 220ms ease;
+}
+
+.principal:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
 .esquerda,
@@ -148,6 +175,11 @@ body > br,
     width: 100%;
     max-height: 360px;
     object-fit: cover;
+    transition: transform 350ms ease;
+}
+
+.principal:hover .direita img {
+    transform: scale(1.015);
 }
 
 .texto {
@@ -156,6 +188,7 @@ body > br,
     padding: 1rem;
     line-height: 1.7;
     overflow-wrap: anywhere;
+    animation: rise-in 500ms 180ms ease-out both;
 }
 
 .texto h2 {
@@ -178,6 +211,35 @@ body > br,
     color: var(--header-foreground);
     font: inherit;
     cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.topo .theme-toggle:hover,
+.topo .back-button:hover {
+    background: rgb(255 255 255 / 14%);
+    transform: translateY(-1px);
+}
+
+.topo .theme-toggle:focus-visible,
+.topo .back-button:focus-visible,
+.sumario a:focus-visible {
+    outline: 2px solid var(--header-foreground);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 .topo .theme-toggle {
