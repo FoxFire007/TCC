@@ -41,7 +41,7 @@ $nome = $aluno['nome'];
         </div>
 
         <div class="menu">
-            <a href="../index.html">Início</a>
+            <a href="../index.html">Voltar</a>
             <a href="../SobreNos.html">Sobre Nós</a>
             <a href="../FaleConosco.html">Fale Conosco</a>
             <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo Claro</button>
