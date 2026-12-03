@@ -263,6 +263,86 @@ body > br,
     text-decoration: none;
 }
 
+.topo .account-menu {
+    position: absolute;
+    top: 1rem;
+    right: calc(5% + 132px);
+    margin: 0;
+}
+
+.topo .account-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: min(230px, 42vw);
+    min-height: 44px;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--hero-foreground);
+    cursor: pointer;
+    list-style: none;
+    background: rgb(0 0 0 / 12%);
+}
+
+.topo .account-menu-display {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.topo .account-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.topo .account-menu summary svg {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 auto;
+    fill: currentColor;
+}
+
+.topo .account-menu-name {
+    display: inline-block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.topo .account-menu-links {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: max-content;
+    padding: 0.35rem;
+    border-radius: 8px;
+    background: var(--content-bg);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.topo .account-menu-links a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.topo .account-menu-links a:hover,
+.topo .account-menu-links a:focus-visible {
+    background: var(--page-bg);
+    color: var(--heading-color);
+}
+
+.topo .account-menu[hidden] {
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -294,6 +374,16 @@ body > br,
 
     .topo .back-button {
         left: 1rem;
+    }
+
+    .topo .account-menu {
+        right: 1rem;
+        top: 3.8rem;
+    }
+
+    .topo .account-menu summary {
+        max-width: min(220px, calc(100vw - 2rem));
+        background: rgb(0 0 0 / 16%);
     }
 
     .sumario {

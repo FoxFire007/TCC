@@ -21,7 +21,7 @@ if (strlen($rm) !== 5 || !ctype_digit($rm)) {
     $redirecionarCadastro("rm_invalido");
 }
 
-if (strlen($nome) > 100) {
+if (strlen($nome) > 64) {
     $redirecionarCadastro("nome_invalido");
 }
 

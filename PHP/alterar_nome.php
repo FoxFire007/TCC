@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $nome = trim($nome);
-    if ($nome === '' || strlen($nome) > 100) {
+    if ($nome === '' || strlen($nome) > 64) {
         $redirecionarComStatus('nome_invalido');
     }
 
@@ -78,7 +78,7 @@ if (!isset($_SESSION['csrf_alterar_nome'])) {
 
 $mensagens = [
     'sucesso' => 'Nome atualizado com sucesso.',
-    'nome_invalido' => 'Informe um nome com até 100 caracteres.',
+    'nome_invalido' => 'Informe um nome com até 64 caracteres.',
     'requisicao_invalida' => 'Não foi possível validar a solicitação. Tente novamente.',
     'erro' => 'Não foi possível atualizar seu nome. Tente novamente mais tarde.',
 ];
@@ -129,7 +129,7 @@ $tokenCsrf = htmlspecialchars($_SESSION['csrf_alterar_nome'], ENT_QUOTES, 'UTF-8
                     id="nome"
                     name="nome"
                     value="<?= $nomeAtual ?>"
-                    maxlength="100"
+                    maxlength="64"
                     autocomplete="name"
                     required
                 >

@@ -57,7 +57,7 @@
             id="nome"
             name="nome"
             placeholder="Digite seu nome completo"
-            maxlength="100"
+            maxlength="64"
             required
         >
     </div>
@@ -103,7 +103,7 @@
         const mensagensCadastro = new Map([
             ["campos_obrigatorios", ["Preencha o nome e o RM.", "error"]],
             ["rm_invalido", ["O RM deve conter exatamente cinco números.", "error"]],
-            ["nome_invalido", ["O nome deve ter no máximo 100 caracteres.", "error"]],
+            ["nome_invalido", ["O nome deve ter no máximo 64 caracteres.", "error"]],
             ["rm_cadastrado", ["Este RM já está cadastrado.", "error"]],
             ["requisicao_invalida", ["Acesse esta página pelo formulário de cadastro.", "error"]],
             ["sessao_falhou", ["Cadastro concluído, mas não foi possível iniciar sua sessão. Entre com seu RM.", "error"]],

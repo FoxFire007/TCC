@@ -173,15 +173,24 @@ main {
 
 .account-menu summary {
     display: flex;
-    width: 44px;
-    height: 44px;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    max-width: min(240px, 42vw);
+    min-height: 44px;
+    padding: 0.25rem 0.55rem;
     border: 1px solid var(--border-color);
-    border-radius: 50%;
+    border-radius: 999px;
     color: var(--link-color);
     cursor: pointer;
     list-style: none;
+}
+
+.account-menu-display {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-width: 0;
 }
 
 .account-menu summary::-webkit-details-marker {
@@ -189,9 +198,19 @@ main {
 }
 
 .account-menu summary svg {
-    width: 25px;
-    height: 25px;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 auto;
     fill: currentColor;
+}
+
+.account-menu-name {
+    display: inline-block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
 }
 
 .account-menu-links {
@@ -382,6 +401,14 @@ section h2 {
 
     .menu {
         justify-content: center;
+    }
+
+    .account-menu summary {
+        max-width: min(200px, 65vw);
+    }
+
+    .account-menu-name {
+        font-size: 0.9rem;
     }
 
     .card {

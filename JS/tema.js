@@ -23,18 +23,24 @@ themeButton.addEventListener("click", () => {
 const backLink = document.querySelector(".back-button");
 const scriptUrl = new URL(document.currentScript.src);
 const phpUrl = (file) => new URL(`../PHP/${file}`, scriptUrl);
-const accountHost = document.querySelector(".menu, .navegação");
+const accountHost = document.querySelector(".menu, .navegação, .topo");
 let accountMenu = null;
 
 if (accountHost) {
     accountMenu = document.createElement("details");
     accountMenu.className = "account-menu";
     accountMenu.hidden = true;
+    if (accountHost.classList.contains("topo")) {
+        accountMenu.classList.add("topo-account");
+    }
     accountMenu.innerHTML = `
         <summary aria-label="Conta conectada" title="Conta conectada">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"></path>
-            </svg>
+            <span class="account-menu-display">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"></path>
+                </svg>
+                <span class="account-menu-name" aria-live="polite"></span>
+            </span>
         </summary>
         <div class="account-menu-links">
             <a href="${phpUrl("alterar_nome.php").href}">Alterar nome</a>
@@ -57,7 +63,7 @@ fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
         }
         return response.json();
     })
-    .then(({ authenticated, welcomeName }) => {
+    .then(({ authenticated, welcomeName, userName }) => {
         if (ehPaginaInicial && authenticated && welcomeName) {
             const mensagem = document.createElement("div");
             mensagem.className = "welcome-banner";
@@ -94,6 +100,10 @@ fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
         }
 
         if (accountMenu) {
+            const nameElement = accountMenu.querySelector(".account-menu-name");
+            if (nameElement) {
+                nameElement.textContent = typeof userName === "string" && userName.trim() !== "" ? userName : "Conta";
+            }
             accountMenu.hidden = false;
         }
     })
