@@ -194,19 +194,100 @@ main {
     fill: currentColor;
 }
 
-.account-menu > a {
+.account-menu-links {
     position: absolute;
     z-index: 1;
     top: calc(100% + 0.5rem);
     right: 0;
     min-width: max-content;
+    padding: 0.35rem;
     border-radius: 8px;
     background: var(--surface-bg);
     box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
+.account-menu-links a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.account-menu-links a:hover,
+.account-menu-links a:focus-visible {
+    background: var(--page-bg);
+    color: var(--heading-color);
+}
+
 .account-menu[hidden] {
     display: none;
+}
+
+.profile-form {
+    width: min(90%, 440px);
+    margin: 2rem auto 4rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-bg);
+}
+
+.profile-form label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.profile-form input {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--page-bg);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.profile-form input:focus-visible {
+    outline: 2px solid var(--heading-color);
+    outline-offset: 2px;
+}
+
+.profile-form button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-form button:hover,
+.profile-form button:focus-visible {
+    background: var(--button-hover);
+}
+
+.profile-message {
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    background: var(--page-bg);
+    color: var(--text-color);
+}
+
+.profile-message.success {
+    border-left: 5px solid #718b69;
+}
+
+.profile-message.error {
+    border-left: 5px solid #a85d55;
 }
 
 #botao {

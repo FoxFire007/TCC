@@ -139,15 +139,30 @@ body {
     fill: currentColor;
 }
 
-.account-menu > a {
+.account-menu-links {
     position: absolute;
     z-index: 1;
     top: calc(100% + 0.5rem);
     right: 0;
     min-width: max-content;
+    padding: 0.35rem;
     border-radius: 8px;
     background: var(--nav-bg);
     box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.account-menu-links a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: var(--nav-link);
+    text-decoration: none;
+}
+
+.account-menu-links a:hover,
+.account-menu-links a:focus-visible {
+    background: var(--surface-bg);
+    color: var(--nav-hover);
 }
 
 .account-menu[hidden],
