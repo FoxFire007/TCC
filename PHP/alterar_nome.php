@@ -11,7 +11,7 @@ if (
     !is_string($aluno['rm']) ||
     !preg_match('/^[0-9]{5}$/', $aluno['rm'])
 ) {
-    header('Location: ../Login.html', true, 303);
+    header('Location: ../login.html', true, 303);
     exit;
 }
 
@@ -86,7 +86,7 @@ $status = $_GET['status'] ?? '';
 $mensagem = is_string($status) ? ($mensagens[$status] ?? null) : null;
 $nomeAtual = htmlspecialchars($aluno['nome'], ENT_QUOTES, 'UTF-8');
 $tokenCsrf = htmlspecialchars($_SESSION['csrf_alterar_nome'], ENT_QUOTES, 'UTF-8');
-$template = file_get_contents(dirname(__DIR__) . '/alterar_nome.html');
+$template = file_get_contents(dirname(__DIR__) . '/alterarNome.html');
 if ($template === false) {
     http_response_code(500);
     exit;

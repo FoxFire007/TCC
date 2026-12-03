@@ -1,6 +1,6 @@
 <?php
 $redirecionarLogin = static function (string $status): void {
-    header("Location: ../Login.html?status=" . urlencode($status) . "#login", true, 303);
+    header("Location: ../login.html?status=" . urlencode($status) . "#login", true, 303);
     exit;
 };
 

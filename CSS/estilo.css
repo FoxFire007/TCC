@@ -101,6 +101,24 @@ body {
     height: auto;
 }
 
+.logo .back-button {
+    display: inline-block;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--nav-link);
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.logo .back-button:hover,
+.logo .back-button:focus-visible {
+    border-color: var(--border-color);
+    background: var(--surface-bg);
+    color: var(--nav-hover);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
 .menu {
     display: flex;
     flex-wrap: wrap;
@@ -768,7 +786,8 @@ footer h3 {
     list-style: none;
 }
 
-.sumario a {
+.sumario a,
+.sumario [aria-current="page"] {
     display: inline-block;
     padding: 0.7rem 1rem;
     border-radius: 9px;
@@ -777,6 +796,11 @@ footer h3 {
     text-decoration: none;
     box-shadow: 0 0 14px var(--accent-glow);
     transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.sumario [aria-current="page"] {
+    outline: 2px solid var(--section-heading);
+    outline-offset: 2px;
 }
 
 .sumario a:hover,
@@ -844,72 +868,6 @@ body > br,
 
 .texto h2 {
     color: var(--section-heading);
-}
-
-.topo .theme-toggle,
-.topo .back-button {
-    position: absolute;
-    top: 1rem;
-    padding: 0.65rem 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-    background: transparent;
-    color: var(--header-foreground);
-    font: inherit;
-    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-.topo .theme-toggle {
-    right: calc(5% + 174px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    min-height: 44px;
-    padding: 0 1rem;
-}
-
-.topo .theme-toggle:hover,
-.topo .theme-toggle:focus-visible,
-.topo .back-button:hover,
-.topo .back-button:focus-visible {
-    background: rgb(255 255 255 / 10%);
-    box-shadow: 0 0 14px var(--accent-glow);
-    transform: translateY(-1px);
-}
-
-.topo .back-button {
-    left: 5%;
-    text-decoration: none;
-}
-
-.topo .account-menu {
-    position: absolute;
-    top: 1rem;
-    right: 5%;
-    margin: 0;
-}
-
-.topo .account-menu summary {
-    height: 44px;
-    min-height: 44px;
-    color: var(--nav-link);
-    background: transparent;
-}
-
-.topo .account-menu summary:hover,
-.topo .account-menu summary:focus-visible,
-.topo .account-menu[open] summary {
-    background: rgb(255 255 255 / 10%);
-    color: var(--header-foreground);
-}
-
-.topo .account-menu-links {
-    background: var(--surface-bg);
-}
-
-.topo .account-menu-links a {
-    color: var(--nav-link);
 }
 
 /* Fale conosco e Sobre nós */
@@ -1002,20 +960,7 @@ body > center img {
 
 @media (max-width: 640px) {
     .topo {
-        padding: 7rem 1rem 1.5rem;
-    }
-
-    .topo .theme-toggle {
-        right: 1rem;
-    }
-
-    .topo .back-button {
-        left: 1rem;
-    }
-
-    .topo .account-menu {
-        right: 1rem;
-        top: 4rem;
+        padding: 2rem 1rem 1.5rem;
     }
 
     .sumario ul {

@@ -12,11 +12,11 @@ if (
     !is_string($aluno['rm']) ||
     !preg_match('/^[0-9]{5}$/', $aluno['rm'])
 ) {
-    header('Location: ../Login.html');
+    header('Location: ../login.html');
     exit;
 }
 
-$template = file_get_contents(dirname(__DIR__) . '/bemvindo.html');
+$template = file_get_contents(dirname(__DIR__) . '/bemVindo.html');
 if ($template === false) {
     http_response_code(500);
     exit;

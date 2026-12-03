@@ -82,7 +82,7 @@ fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
             const destino = new URL(link.href, window.location.href);
             const texto = link.textContent.trim().toLocaleLowerCase("pt-BR");
 
-            if (destino.pathname.endsWith("/Login.html")) {
+            if (destino.pathname.endsWith("/login.html")) {
                 if (texto === "conteúdos") {
                     link.href = phpUrl("bemvindo.php").href;
                 } else if (texto === "login") {
