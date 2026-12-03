@@ -86,63 +86,22 @@ $status = $_GET['status'] ?? '';
 $mensagem = is_string($status) ? ($mensagens[$status] ?? null) : null;
 $nomeAtual = htmlspecialchars($aluno['nome'], ENT_QUOTES, 'UTF-8');
 $tokenCsrf = htmlspecialchars($_SESSION['csrf_alterar_nome'], ENT_QUOTES, 'UTF-8');
-?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../CSS/estilo_php.css">
-    <link rel="stylesheet" href="../CSS/footer.css">
-    <script src="../JS/tema.js" defer></script>
-    <title>Alterar nome | Educ.IA</title>
-</head>
-<body>
-    <nav class="navbar">
-        <div class="logo">
-            <a href="../index.html">
-                <img src="../img/Logo.png" alt="Educ.IA - página inicial">
-            </a>
-        </div>
-        <div class="menu">
-            <a href="bemvindo.php">Voltar</a>
-            <a href="../SobreNos.html">Sobre Nós</a>
-            <a href="../FaleConosco.html">Fale Conosco</a>
-            <button class="theme-toggle" type="button" aria-label="Ativar modo claro">Modo Claro</button>
-        </div>
-    </nav>
+$template = file_get_contents(dirname(__DIR__) . '/alterar_nome.html');
+if ($template === false) {
+    http_response_code(500);
+    exit;
+}
 
-    <main>
-        <section>
-            <h2>Alterar nome</h2>
-            <form class="profile-form" action="alterar_nome.php" method="POST">
-                <?php if ($mensagem !== null): ?>
-                    <div class="profile-message <?= $status === 'sucesso' ? 'success' : 'error' ?>" role="<?= $status === 'sucesso' ? 'status' : 'alert' ?>">
-                        <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
-                    </div>
-                <?php endif; ?>
+$mensagemVisivel = $mensagem !== null;
+$estadoMensagem = !$mensagemVisivel ? '' : ($status === 'sucesso' ? 'success' : 'error');
+$papelMensagem = $status === 'sucesso' ? 'status' : 'alert';
+$template = str_replace('<base href="./">', '<base href="../">', $template);
 
-                <input type="hidden" name="csrf_token" value="<?= $tokenCsrf ?>">
-                <label for="nome">Nome:</label>
-                <input
-                    type="text"
-                    id="nome"
-                    name="nome"
-                    value="<?= $nomeAtual ?>"
-                    maxlength="64"
-                    autocomplete="name"
-                    required
-                >
-                <button type="submit">Salvar nome</button>
-            </form>
-        </section>
-    </main>
-
-    <footer>
-        <center>
-            <h2 class="direitos">Copyright © 2026 Educ.IA.</h2>
-            <h3 class="direitos">Todos os direitos reservados.</h3>
-        </center>
-    </footer>
-</body>
-</html>
+echo strtr($template, [
+    '{{message_state}}' => $estadoMensagem,
+    '{{message_role}}' => $papelMensagem,
+    'hidden data-message-placeholder' => $mensagemVisivel ? '' : 'hidden',
+    '<!-- message -->' => $mensagemVisivel ? htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') : '',
+    '{{csrf_token}}' => $tokenCsrf,
+    'value="" data-current-name="{{current_name}}"' => 'value="' . $nomeAtual . '"',
+]);
