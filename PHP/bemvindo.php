@@ -53,7 +53,7 @@ $nome = $aluno['nome'];
             <h2>Área de aprendizagem</h2>
 
             <div class="divisao">
-                <p><strong>04</strong> - Todos os conteúdos de aprendizagem são organizados em grupos.</p>
+                <p>Todos os conteúdos de aprendizagem são organizados em grupos.</p>
             </div>
 
             <div class="caixa">
