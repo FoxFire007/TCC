@@ -11,7 +11,7 @@ if (
     !is_string($aluno['rm']) ||
     !preg_match('/^[0-9]{5}$/', $aluno['rm'])
 ) {
-    header('Location: ../login.html', true, 303);
+    header('Location: ../Login.html', true, 303);
     exit;
 }
 

@@ -22,7 +22,7 @@ themeButton.addEventListener("click", () => {
 
 const backLink = document.querySelector(".back-button");
 const scriptUrl = new URL(document.currentScript.src);
-const phpUrl = (file) => new URL(`../PHP/${file}`, scriptUrl);
+const phpUrl = (file) => new URL(`../php/${file}`, scriptUrl);
 const accountHost = document.querySelector(".menu, .navegação, .topo");
 let accountMenu = null;
 
