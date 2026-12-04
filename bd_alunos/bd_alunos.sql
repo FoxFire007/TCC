@@ -51,7 +51,8 @@ INSERT INTO `nome_re` (`NOME`, `RE`) VALUES
 
 CREATE TABLE `tb_alunos` (
   `NOME` varchar(100) NOT NULL,
-  `RM` char(5) NOT NULL
+  `RM` char(5) NOT NULL,
+  PRIMARY KEY (`RM`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

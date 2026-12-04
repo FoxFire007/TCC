@@ -37,7 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $nome = trim($nome);
-    if ($nome === '' || strlen($nome) > 64) {
+    $tamanhoNome = function_exists('mb_strlen') ? mb_strlen($nome, 'UTF-8') : strlen($nome);
+    if ($nome === '' || $tamanhoNome > 64 || strlen($nome) > 100) {
         $redirecionarComStatus('nome_invalido');
     }
 

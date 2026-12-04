@@ -16,7 +16,7 @@ if (
     exit;
 }
 
-$template = file_get_contents(dirname(__DIR__) . '/bemVindo.html');
+$template = file_get_contents(dirname(__DIR__) . '/bemvindo.html');
 if ($template === false) {
     http_response_code(500);
     exit;

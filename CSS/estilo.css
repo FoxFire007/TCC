@@ -23,6 +23,8 @@
     --button-hover: #a2ae83;
     --button-text: #20211c;
     --accent-glow: rgb(167 181 117 / 10%);
+    --success-text: #a9d19e;
+    --error-text: #eba29a;
 }
 
 :root[data-theme="light"] {
@@ -46,6 +48,8 @@
     --button-hover: #758261;
     --button-text: #24271f;
     --accent-glow: rgb(96 105 70 / 10%);
+    --success-text: #365732;
+    --error-text: #7d312d;
 }
 
 html {
@@ -92,7 +96,12 @@ body {
     align-items: center;
     flex: 0 0 auto;
     padding: 0.25rem 1.25rem;
+    background: transparent;
+}
+
+.logo:has(img) {
     background: #1b1c19;
+    border-radius: 0 14px 14px 0;
 }
 
 .logo img {
@@ -208,11 +217,12 @@ body {
 
 .account-menu-links {
     position: absolute;
-    z-index: 1;
+    z-index: 20;
     top: calc(100% + 0.5rem);
     right: 0;
     min-width: max-content;
     padding: 0.35rem;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     background: var(--nav-bg);
     box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
@@ -450,12 +460,12 @@ a[hidden] {
 
 .form-message.success {
     border-left: 5px solid #718b69;
-    color: #476343;
+    color: var(--success-text);
 }
 
 .form-message.error {
     border-left: 5px solid #a85d55;
-    color: #7d3935;
+    color: var(--error-text);
 }
 
 .headline form input {
@@ -508,12 +518,14 @@ section p {
         padding: 0.75rem 1rem;
     }
 
-    .logo {
+    .logo,
+    .logo:has(img) {
         align-self: stretch;
         justify-content: center;
         width: calc(100% + 2rem);
         margin: -0.75rem -1rem 0;
         padding: 0.25rem 1rem;
+        border-radius: 0;
     }
 
     .logo img {
@@ -677,10 +689,12 @@ footer h3 {
 
 .profile-message.success {
     border-left: 5px solid #718b69;
+    color: var(--success-text);
 }
 
 .profile-message.error {
     border-left: 5px solid #a85d55;
+    color: var(--error-text);
 }
 
 .divisao {
@@ -891,6 +905,7 @@ body > br,
     background: transparent;
     align-content: center;
     text-align: center;
+    animation: rise-in 500ms 180ms ease-out both;
 }
 
 .separador h2 {

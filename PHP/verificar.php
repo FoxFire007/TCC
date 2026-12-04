@@ -11,7 +11,8 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 require_once __DIR__ . '/iniciar_sessao.php';
 require_once __DIR__ . '/conexao.php';
 
-$rm = trim($_POST["rm"] ?? "");
+$rmInput = $_POST["rm"] ?? "";
+$rm = is_string($rmInput) ? trim($rmInput) : "";
 
 // Verifica se o RM contém cinco números
 if (strlen($rm) !== 5 || !ctype_digit($rm)) {
@@ -54,7 +55,11 @@ if (!$stmt->store_result()) {
 if ($stmt->num_rows > 0) {
 
     $stmt->bind_result($nome, $rmEncontrado);
-    $stmt->fetch();
+    if (!$stmt->fetch()) {
+        $stmt->close();
+        $conexao->close();
+        $redirecionarLogin("erro");
+    }
 
     $stmt->close();
     $conexao->close();

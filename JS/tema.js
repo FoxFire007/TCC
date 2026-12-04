@@ -6,6 +6,9 @@ if (savedTheme === "light") {
 }
 
 function updateThemeButton(theme) {
+    if (!themeButton) {
+        return;
+    }
     const nextTheme = theme === "dark" ? "Claro" : "Escuro";
     themeButton.textContent = `Modo ${nextTheme}`;
     themeButton.setAttribute("aria-label", `Ativar modo ${nextTheme}`);
@@ -13,7 +16,7 @@ function updateThemeButton(theme) {
 
 updateThemeButton(document.documentElement.dataset.theme || "dark");
 
-themeButton.addEventListener("click", () => {
+themeButton?.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
     localStorage.setItem("educia-theme", nextTheme);
@@ -21,7 +24,8 @@ themeButton.addEventListener("click", () => {
 });
 
 const backLink = document.querySelector(".back-button");
-const scriptUrl = new URL(document.currentScript.src);
+const currentScript = document.currentScript || document.querySelector('script[src*="tema.js"]');
+const scriptUrl = new URL(currentScript.src, window.location.href);
 const phpUrl = (file) => new URL(`../php/${file}`, scriptUrl);
 const accountHost = document.querySelector(".menu, .navegação, .topo");
 let accountMenu = null;
@@ -48,9 +52,23 @@ if (accountHost) {
         </div>
     `;
     accountHost.append(accountMenu);
+
+    document.addEventListener("click", (event) => {
+        if (accountMenu.open && !accountMenu.contains(event.target)) {
+            accountMenu.open = false;
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && accountMenu.open) {
+            accountMenu.open = false;
+            accountMenu.querySelector("summary")?.focus();
+        }
+    });
 }
 
-const ehPaginaInicial = window.location.pathname.endsWith("/index.html") || window.location.pathname.endsWith("/");
+const caminhoAtual = window.location.pathname.toLowerCase();
+const ehPaginaInicial = caminhoAtual.endsWith("/index.html") || caminhoAtual.endsWith("/");
 const sessaoUrl = phpUrl("sessao.php");
 if (ehPaginaInicial) {
     sessaoUrl.searchParams.set("consumir", "1");
@@ -80,9 +98,10 @@ fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
 
         document.querySelectorAll("a[href]").forEach((link) => {
             const destino = new URL(link.href, window.location.href);
+            const caminhoDestino = destino.pathname.toLowerCase();
             const texto = link.textContent.trim().toLocaleLowerCase("pt-BR");
 
-            if (destino.pathname.endsWith("/login.html")) {
+            if (caminhoDestino.endsWith("/login.html")) {
                 if (texto === "conteúdos") {
                     link.href = phpUrl("bemvindo.php").href;
                 } else if (texto === "login") {
@@ -90,7 +109,7 @@ fetch(sessaoUrl, { credentials: "same-origin", cache: "no-store" })
                 }
             }
 
-            if (destino.pathname.endsWith("/cadastro.html")) {
+            if (caminhoDestino.endsWith("/cadastro.html")) {
                 link.hidden = true;
             }
         });

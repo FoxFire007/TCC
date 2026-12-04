@@ -16,5 +16,6 @@ if (ini_get('session.use_cookies')) {
 }
 
 session_destroy();
-header('Location: ../index.html');
+header('Cache-Control: no-store, private');
+header('Location: ../index.html', true, 303);
 exit;

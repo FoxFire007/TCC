@@ -10,8 +10,10 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 require_once __DIR__ . '/conexao.php';
 
-$nome = trim($_POST["nome"] ?? "");
-$rm = trim($_POST["rm"] ?? "");
+$nomeInput = $_POST["nome"] ?? "";
+$rmInput = $_POST["rm"] ?? "";
+$nome = is_string($nomeInput) ? trim($nomeInput) : "";
+$rm = is_string($rmInput) ? trim($rmInput) : "";
 
 if ($nome === "" || $rm === "") {
     $redirecionarCadastro("campos_obrigatorios");
@@ -21,7 +23,8 @@ if (strlen($rm) !== 5 || !ctype_digit($rm)) {
     $redirecionarCadastro("rm_invalido");
 }
 
-if (strlen($nome) > 64) {
+$tamanhoNome = function_exists('mb_strlen') ? mb_strlen($nome, 'UTF-8') : strlen($nome);
+if ($tamanhoNome > 64 || strlen($nome) > 100) {
     $redirecionarCadastro("nome_invalido");
 }
 
@@ -36,8 +39,12 @@ if (!$consulta) {
 }
 
 $consulta->bind_param("s", $rm);
-$consulta->execute();
-$consulta->store_result();
+if (!$consulta->execute() || !$consulta->store_result()) {
+    error_log("Erro ao consultar RM no cadastro: " . $consulta->error);
+    $consulta->close();
+    $conexao->close();
+    $redirecionarCadastro("erro");
+}
 
 if ($consulta->num_rows > 0) {
     $consulta->close();
@@ -79,8 +86,12 @@ if ($insercao->execute()) {
     header("Location: ../index.html", true, 303);
     exit;
 } else {
-    error_log("Erro ao cadastrar aluno: " . $insercao->error);
-    $status = "erro";
+    if ($insercao->errno === 1062) {
+        $status = "rm_cadastrado";
+    } else {
+        error_log("Erro ao cadastrar aluno: " . $insercao->error);
+        $status = "erro";
+    }
 }
 
 $insercao->close();
