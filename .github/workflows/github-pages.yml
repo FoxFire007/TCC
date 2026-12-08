@@ -23,11 +23,11 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site/php/img_php
+          mkdir -p _site/PHP/img_php
           cp index.html Login.html cadastro.html FaleConosco.html SobreNos.html bemvindo.html alterarNome.html _site/
           cp -R C1 C2 C3 C4 css img js _site/
           cp -R github-pages _site/
-          cp -R PHP/img_php/. _site/php/img_php/
+          cp -R PHP/img_php/. _site/PHP/img_php/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
