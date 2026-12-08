@@ -28,6 +28,23 @@ jobs:
           cp Login.html _site/login.html
           cp -R c1 c2 c3 c4 css img js github_pages _site/
           cp -R PHP/img_php/. _site/php/img_php/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          for directory in (Path("_site/img"), Path("_site/php/img_php")):
+              for path in directory.rglob("*"):
+                  if not path.is_file():
+                      continue
+
+                  alias = path.with_name(path.name.lower())
+                  if alias == path:
+                      continue
+                  if alias.exists():
+                      if alias.read_bytes() != path.read_bytes():
+                          raise SystemExit(f"Conflicting image names: {path} and {alias}")
+                      continue
+                  alias.write_bytes(path.read_bytes())
+          PY
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
