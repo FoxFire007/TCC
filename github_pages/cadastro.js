@@ -76,8 +76,8 @@ async function registerLocally() {
     }
 
     localStorage.setItem(localStudentsKey, JSON.stringify([...alunosLocais, { nome, rm }]));
-    sessionStorage.setItem("educia-github-pages-user-name", nome);
-    sessionStorage.setItem("educia-github-pages-user-rm", rm);
+    localStorage.setItem("educia-github-pages-user-name", nome);
+    localStorage.setItem("educia-github-pages-user-rm", rm);
     sessionStorage.setItem("educia-github-pages-welcome-name", nome);
     window.location.href = "index.html";
 }

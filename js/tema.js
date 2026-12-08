@@ -115,7 +115,7 @@ function updateAuthenticatedUi(userName, contentUrl) {
 }
 
 function activateGithubPagesSession() {
-    const userName = sessionStorage.getItem("educia-github-pages-user-name");
+    const userName = localStorage.getItem("educia-github-pages-user-name");
     if (ehPaginaInicial) {
         const welcomeName = sessionStorage.getItem("educia-github-pages-welcome-name");
         if (welcomeName) {
@@ -133,8 +133,8 @@ function activateGithubPagesSession() {
         logoutLink.href = appUrl("index.html").href;
         logoutLink.textContent = "Sair";
         logoutLink.addEventListener("click", () => {
-            sessionStorage.removeItem("educia-github-pages-user-name");
-            sessionStorage.removeItem("educia-github-pages-user-rm");
+            localStorage.removeItem("educia-github-pages-user-name");
+            localStorage.removeItem("educia-github-pages-user-rm");
             sessionStorage.removeItem("educia-github-pages-welcome-name");
         });
     }
