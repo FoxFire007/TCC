@@ -26,13 +26,12 @@ phpBackendAvailable.then((hasBackend) => {
         return;
     }
 
-    const userName = localStorage.getItem("educia-github-pages-user-name");
-    const userRm = localStorage.getItem("educia-github-pages-user-rm");
-    if (!userName || !userRm) {
+    const user = getGithubPagesUser();
+    if (!user) {
         window.location.href = "login.html";
         return;
     }
-    profileNameInput.value = userName;
+    profileNameInput.value = user.nome;
     document.querySelector("[data-profile-back]")?.setAttribute("href", "conteudos.html");
 }).catch((error) => {
     console.error("Não foi possível verificar a disponibilidade do servidor.", error);
@@ -49,14 +48,15 @@ profileForm.addEventListener("submit", async (event) => {
         }
 
         const nome = profileNameInput.value.trim();
-        const rm = localStorage.getItem("educia-github-pages-user-rm");
+        const user = getGithubPagesUser();
+        const rm = user?.rm;
         if (!nome || !isValidStudentName(nome) || nome.length > 64 || !/^[0-9]{5}$/.test(rm || "")) {
             showProfileMessage("Use apenas letras sem acentos, números, espaços, hífen, apóstrofo ou ponto (até 64 caracteres).", "error");
             return;
         }
 
         saveStudentName(rm, nome);
-        localStorage.setItem("educia-github-pages-user-name", nome);
+        saveGithubPagesUser(nome, rm);
         document.querySelector(".account-menu-name")?.replaceChildren(document.createTextNode(nome));
         showProfileMessage("Nome atualizado neste navegador.", "success");
     } catch (error) {

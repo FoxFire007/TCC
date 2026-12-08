@@ -1,5 +1,41 @@
 const themeButton = document.querySelector(".theme-toggle");
 const savedTheme = localStorage.getItem("educia-theme");
+const githubPagesUserStorageKey = "educia-github-pages-user";
+
+function getGithubPagesUser() {
+    const savedUser = localStorage.getItem(githubPagesUserStorageKey);
+    if (!savedUser) {
+        return null;
+    }
+
+    const user = JSON.parse(savedUser);
+    if (
+        !user ||
+        typeof user.nome !== "string" ||
+        user.nome.trim() === "" ||
+        typeof user.rm !== "string" ||
+        !/^[0-9]{5}$/.test(user.rm)
+    ) {
+        throw new Error("Os dados do usuário salvos neste navegador estão em formato inválido.");
+    }
+    return user;
+}
+
+function saveGithubPagesUser(nome, rm) {
+    if (
+        typeof nome !== "string" ||
+        nome.trim() === "" ||
+        typeof rm !== "string" ||
+        !/^[0-9]{5}$/.test(rm)
+    ) {
+        throw new Error("Os dados do usuário são inválidos.");
+    }
+    localStorage.setItem(githubPagesUserStorageKey, JSON.stringify({ nome, rm }));
+}
+
+function clearGithubPagesUser() {
+    localStorage.removeItem(githubPagesUserStorageKey);
+}
 
 if (savedTheme === "light") {
     document.documentElement.dataset.theme = "light";
@@ -115,7 +151,8 @@ function updateAuthenticatedUi(userName, contentUrl) {
 }
 
 function activateGithubPagesSession() {
-    const userName = localStorage.getItem("educia-github-pages-user-name");
+    const user = getGithubPagesUser();
+    const userName = user?.nome;
     if (ehPaginaInicial) {
         const welcomeName = sessionStorage.getItem("educia-github-pages-welcome-name");
         if (welcomeName) {
@@ -133,8 +170,7 @@ function activateGithubPagesSession() {
         logoutLink.href = appUrl("index.html").href;
         logoutLink.textContent = "Sair";
         logoutLink.addEventListener("click", () => {
-            localStorage.removeItem("educia-github-pages-user-name");
-            localStorage.removeItem("educia-github-pages-user-rm");
+            clearGithubPagesUser();
             sessionStorage.removeItem("educia-github-pages-welcome-name");
         });
     }
