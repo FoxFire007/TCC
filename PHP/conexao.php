@@ -36,7 +36,7 @@ $conexao = new mysqli(
 
 if ($conexao->connect_errno !== 0) {
     error_log(
-        'Falha ao conectar ao MariaDB (' . $conexao->connect_errno . '): ' .
+        'Falha ao conectar (' . $conexao->connect_errno . '): ' .
         $conexao->connect_error
     );
     http_response_code(500);
