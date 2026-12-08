@@ -27,7 +27,7 @@ jobs:
           cp index.html cadastro.html conteudos.html fale_conosco.html sobre_nos.html alterar_nome.html _site/
           cp Login.html _site/login.html
           cp -R c1 c2 c3 c4 css img js github_pages _site/
-          cp -R php/img_php/. _site/php/img_php/
+          cp -R PHP/img_php/. _site/php/img_php/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
