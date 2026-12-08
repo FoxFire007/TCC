@@ -60,7 +60,7 @@ async function registerLocally() {
     }
 
     const alunosLocais = readLocalStudents();
-    const response = await fetch(new URL("github-pages/alunos.json", document.baseURI));
+    const response = await fetch(new URL("github_pages/alunos.json", document.baseURI));
     if (!response.ok) {
         throw new Error(`Falha ao carregar a lista fixa (${response.status}).`);
     }
