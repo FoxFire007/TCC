@@ -140,7 +140,8 @@ function activateGithubPagesSession() {
     }
     const profileLink = accountMenu?.querySelector("[data-profile]");
     if (profileLink) {
-        profileLink.hidden = true;
+        profileLink.href = appUrl("alterarNome.html").href;
+        profileLink.hidden = false;
     }
 
     updateAuthenticatedUi(userName, appUrl("bemvindo.html").href);

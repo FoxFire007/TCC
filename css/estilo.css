@@ -949,6 +949,20 @@ body > br,
     object-fit: contain;
 }
 
+.canais svg {
+    width: min(100%, 120px);
+    height: 120px;
+    color: var(--nav-link);
+}
+
+.canais a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
 body > center img {
     display: block;
     width: min(100%, 150px);

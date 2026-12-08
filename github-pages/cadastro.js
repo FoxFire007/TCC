@@ -54,8 +54,8 @@ async function registerLocally() {
 
     const nome = document.getElementById("nome").value.trim();
     const rm = document.getElementById("RM").value.trim();
-    if (!nome || nome.length > 64 || !/^[0-9]{5}$/.test(rm)) {
-        showRegistrationMessage("Informe um nome com até 64 caracteres e um RM com cinco números.");
+    if (!nome || !isValidStudentName(nome) || nome.length > 64 || !/^[0-9]{5}$/.test(rm)) {
+        showRegistrationMessage("Use apenas letras sem acentos, números, espaços, hífen, apóstrofo ou ponto (até 64 caracteres).");
         return;
     }
 

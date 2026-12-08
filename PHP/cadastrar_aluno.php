@@ -23,8 +23,7 @@ if (strlen($rm) !== 5 || !ctype_digit($rm)) {
     $redirecionarCadastro("rm_invalido");
 }
 
-$tamanhoNome = function_exists('mb_strlen') ? mb_strlen($nome, 'UTF-8') : strlen($nome);
-if ($tamanhoNome > 64 || strlen($nome) > 100) {
+if (strlen($nome) > 64 || !preg_match('/\A[A-Za-z0-9 .\'-]+\z/', $nome)) {
     $redirecionarCadastro("nome_invalido");
 }
 

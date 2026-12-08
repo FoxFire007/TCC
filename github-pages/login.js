@@ -64,9 +64,10 @@ async function loginWithStaticDatabase() {
         return;
     }
 
-    sessionStorage.setItem("educia-github-pages-user-name", aluno.nome);
+    const nome = getStudentName(aluno);
+    sessionStorage.setItem("educia-github-pages-user-name", nome);
     sessionStorage.setItem("educia-github-pages-user-rm", aluno.rm);
-    sessionStorage.setItem("educia-github-pages-welcome-name", aluno.nome);
+    sessionStorage.setItem("educia-github-pages-welcome-name", nome);
     window.location.href = "index.html";
 }
 

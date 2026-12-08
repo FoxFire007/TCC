@@ -37,8 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $nome = trim($nome);
-    $tamanhoNome = function_exists('mb_strlen') ? mb_strlen($nome, 'UTF-8') : strlen($nome);
-    if ($nome === '' || $tamanhoNome > 64 || strlen($nome) > 100) {
+    if ($nome === '' || strlen($nome) > 64 || !preg_match('/\A[A-Za-z0-9 .\'-]+\z/', $nome)) {
         $redirecionarComStatus('nome_invalido');
     }
 
@@ -79,7 +78,7 @@ if (!isset($_SESSION['csrf_alterar_nome'])) {
 
 $mensagens = [
     'sucesso' => 'Nome atualizado com sucesso.',
-    'nome_invalido' => 'Informe um nome com até 64 caracteres.',
+    'nome_invalido' => 'Use apenas letras sem acentos, números, espaços, hífen, apóstrofo ou ponto (até 64 caracteres).',
     'requisicao_invalida' => 'Não foi possível validar a solicitação. Tente novamente.',
     'erro' => 'Não foi possível atualizar seu nome. Tente novamente mais tarde.',
 ];
