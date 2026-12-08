@@ -1,5 +1,4 @@
 const registrationForm = document.getElementById("cadastro");
-const staticRegistrationMessage = document.getElementById("github-pages-cadastro");
 const registrationMessage = document.getElementById("mensagem-cadastro");
 let backendCheckError = null;
 
@@ -9,7 +8,6 @@ const phpBackendAvailable = fetch(new URL("php/sessao.php", document.baseURI), {
 })
     .then(async (response) => {
         if (response.status === 404) {
-            staticRegistrationMessage.hidden = false;
             return false;
         }
         if (!response.ok) {

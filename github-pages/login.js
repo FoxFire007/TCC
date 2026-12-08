@@ -1,6 +1,5 @@
 const loginForm = document.getElementById("login");
 const loginMessage = document.getElementById("mensagem-login");
-const staticWarning = document.getElementById("github-pages-aviso");
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -17,7 +16,6 @@ loginForm.addEventListener("submit", async (event) => {
             return;
         }
 
-        staticWarning.hidden = false;
         await loginWithStaticDatabase();
     } catch (error) {
         console.error("Não foi possível realizar o login.", error);
