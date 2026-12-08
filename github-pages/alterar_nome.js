@@ -11,12 +11,12 @@ const phpBackendAvailable = fetch(new URL("php/sessao.php", document.baseURI), {
         return false;
     }
     if (!response.ok) {
-        throw new Error(`Falha ao verificar o servidor PHP (${response.status}).`);
+        throw new Error(`Falha ao verificar o servidor php (${response.status}).`);
     }
 
     const session = await response.json();
     if (!session || typeof session.authenticated !== "boolean") {
-        throw new Error("O servidor PHP retornou uma resposta de sessão inválida.");
+        throw new Error("O servidor php retornou uma resposta de sessão inválida.");
     }
     return true;
 });
@@ -29,11 +29,11 @@ phpBackendAvailable.then((hasBackend) => {
     const userName = sessionStorage.getItem("educia-github-pages-user-name");
     const userRm = sessionStorage.getItem("educia-github-pages-user-rm");
     if (!userName || !userRm) {
-        window.location.href = "Login.html";
+        window.location.href = "login.html";
         return;
     }
     profileNameInput.value = userName;
-    document.querySelector("[data-profile-back]")?.setAttribute("href", "bemvindo.html");
+    document.querySelector("[data-profile-back]")?.setAttribute("href", "conteudos.html");
 }).catch((error) => {
     console.error("Não foi possível verificar a disponibilidade do servidor.", error);
 });

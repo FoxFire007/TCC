@@ -140,11 +140,11 @@ function activateGithubPagesSession() {
     }
     const profileLink = accountMenu?.querySelector("[data-profile]");
     if (profileLink) {
-        profileLink.href = appUrl("alterarNome.html").href;
+        profileLink.href = appUrl("alterar_nome.html").href;
         profileLink.hidden = false;
     }
 
-    updateAuthenticatedUi(userName, appUrl("bemvindo.html").href);
+    updateAuthenticatedUi(userName, appUrl("conteudos.html").href);
 }
 
 const sessaoUrl = phpUrl("sessao.php");
