@@ -348,30 +348,25 @@ a[hidden] {
 .Login {
     display: inline-block;
     padding: 0.9rem 1.25rem;
-    border: 0;
+    border: 2px solid var(--button-bg);
     border-radius: 10px;
-    color: var(--button-text);
+    background: transparent;
+    color: var(--button-bg);
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     cursor: pointer;
     box-shadow: 0 0 16px var(--accent-glow);
-    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.botao-contrate {
-    background: var(--button-bg);
-}
-
-.Login {
-    background: var(--button-bg);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .botao-contrate:hover,
 .botao-contrate:focus-visible,
 .Login:hover,
 .Login:focus-visible {
-    background: var(--button-hover);
+    border-color: var(--button-hover);
+    background: var(--button-bg);
+    color: var(--button-text);
     box-shadow: 0 0 22px var(--accent-glow);
     transform: translateY(-1px);
 }
